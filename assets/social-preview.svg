@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Kinship Bloom</title>
+  <desc id="description">Two names, one shared path. A pair of yellow flowers on the branches of a family tree.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff15"/></pattern>
+    <radialGradient id="yellow" cx=".35" cy=".3"><stop stop-color="#fff477"/><stop offset="1" stop-color="#efba17"/></radialGradient>
+    <g id="flower">
+      <path d="M0 17c-7-4-17 0-25 10 12 2 20-2 25-10m2 0c7-4 17 0 25 10-12 2-20-2-25-10" fill="#78a34e"/>
+      <g fill="url(#yellow)" stroke="#d3a020">
+        <ellipse cy="-16" rx="10" ry="15" transform="rotate(45)"/><ellipse cy="-16" rx="10" ry="15" transform="rotate(135)"/>
+        <ellipse cy="-16" rx="10" ry="15" transform="rotate(225)"/><ellipse cy="-16" rx="10" ry="15" transform="rotate(315)"/>
+        <circle r="6" fill="#dba92e"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1280" height="640" fill="#14171b"/>
+  <rect x="638" y="0" width="642" height="640" fill="url(#grid)"/>
+  <rect x="72" y="79" width="45" height="4" rx="2" fill="#f2c951"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="72" y="124" fill="#e8c862" font-size="15" letter-spacing="4" font-weight="700">OPEN-SOURCE FAMILY TREE</text>
+    <text x="66" y="249" fill="#f7f1e7" font-size="88" letter-spacing="-5" font-weight="820">Kinship</text>
+    <text x="66" y="339" fill="#f7f1e7" font-size="88" letter-spacing="-5" font-weight="820">Bloom</text>
+    <text x="72" y="408" fill="#d7cfc0" font-size="28">Two names. One shared path.</text>
+    <g fill="#9eb68d" font-size="18" font-weight="650">
+      <text x="72" y="529">D3 + SVG</text><text x="200" y="529">LOCAL JSON</text><text x="363" y="529">PINYIN SEARCH</text>
+    </g>
+    <text x="72" y="578" fill="#b9b3a4" font-size="16">By Zhuohao Wu</text>
+  </g>
+  <g fill="none" stroke="#96bd69" stroke-width="7" stroke-linecap="round">
+    <path d="M920 499 C920 390 772 431 772 347 S744 264 744 212"/>
+    <path d="M920 499 C920 397 1076 431 1076 346 S1107 263 1107 212"/>
+  </g>
+  <g fill="#14171b" stroke="#e8c862" stroke-width="4">
+    <circle cx="920" cy="499" r="9"/><circle cx="772" cy="347" r="7"/><circle cx="1076" cy="346" r="7"/>
+  </g>
+  <use href="#flower" transform="translate(744 198) scale(2.35)"/>
+  <use href="#flower" transform="translate(1107 198) scale(2.35)"/>
+  <g fill="#151418" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="780">
+    <text x="744" y="207">Hope Wells</text><text x="1107" y="207">Iris Wells</text>
+  </g>
+  <text x="920" y="548" fill="#b9b3a4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18">Robin Wells · shared ancestor</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><radialGradient id="pink" cx=".36" cy=".30"><stop stop-color="#fff3ee"/><stop offset="1" stop-color="#ed90a6"/></radialGradient></defs>
+  <g transform="translate(32 32)" fill="url(#pink)" stroke="#cc6c88" stroke-width=".85">
+    <circle cy="-16" r="12"/><circle cy="-16" r="12" transform="rotate(72)"/>
+    <circle cy="-16" r="12" transform="rotate(144)"/><circle cy="-16" r="12" transform="rotate(216)"/>
+    <circle cy="-16" r="12" transform="rotate(288)"/>
+    <circle r="6.8" fill="#ffd473" stroke="#ca9b44"/>
+    <path d="M0-3v6M-2.6-1.5l5.2 3m0-3-5.2 3" stroke="#9f6458" stroke-linecap="round"/>
+  </g>
+</svg>

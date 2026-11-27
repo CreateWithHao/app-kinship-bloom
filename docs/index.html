@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171b">
+  <meta name="description" content="Trace the shortest path between two people in a family tree. Browser-only JSON, Chinese and pinyin search, and a small blooming animation.">
+  <title>Kinship Bloom · 亲缘开花</title>
+  <link rel="icon" href="flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="flower.svg" alt="" width="32" height="32"><div><h1>Kinship Bloom</h1><p data-copy="tagline">Two names. One shared path.</p></div></div>
+    <button type="button" id="language" aria-label="切换至简体中文" disabled>简体中文</button>
+  </header>
+  <main class="workspace" id="workspace">
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title" data-copy="start">Start with one ancestor</h2>
+        <p id="start-hint" data-copy="startHint">Enter the earliest ancestor you know, then add children one at a time. No JSON file needed.</p>
+      </div>
+      <div class="start-actions">
+        <button class="primary" id="build" type="button" data-copy="build" disabled>＋ Create my family tree</button>
+        <button type="button" id="open" data-copy="open" disabled>Open existing JSON</button>
+        <input type="file" accept=".json,application/json" id="json" hidden>
+      </div>
+    </section>
+    <div class="data-tools">
+      <div class="demo-tools">
+        <select id="example" data-label="example" aria-label="Demo family" disabled>
+          <option value="en">Wells · English</option>
+          <option value="zh">吴氏 · 中文</option>
+        </select>
+        <button type="button" id="demo" data-copy="demo" disabled>Play demo</button>
+      </div>
+      <div class="flower-control">
+        <label for="flower" data-copy="flower">Flower</label>
+        <img id="flower-preview" src="flower.svg" width="25" height="25" alt="">
+        <select id="flower">
+          <option value="rapeseed" data-copy="rapeseed">Rapeseed (default)</option>
+          <option value="plum" data-copy="plum">Plum blossom</option>
+          <option value="lotus" data-copy="lotus">Lotus</option>
+        </select>
+      </div>
+      <button id="download" type="button" data-copy="download" disabled>Download JSON</button>
+    </div>
+    <div class="search-area">
+      <form id="search-form" role="search" autocomplete="off">
+        <label for="search" data-copy="search">Search a name or pinyin</label>
+        <div class="search-field"><input type="search" id="search" spellcheck="false" autocapitalize="off" placeholder="e.g. Iris Wells" aria-controls="results"><button type="submit" data-copy="find">Find</button></div>
+        <div id="results" class="results" hidden></div>
+      </form>
+      <div class="context"><span id="tree-title"></span><p id="status" role="status" aria-live="polite"></p></div>
+    </div>
+    <section class="stage" aria-label="Family tree diagram" data-label="diagram">
+      <svg id="tree" aria-hidden="true"></svg>
+      <div class="view-tools">
+        <button id="smaller" type="button" data-label="zoomOut" aria-label="Zoom out">−</button>
+        <button id="larger" type="button" data-label="zoomIn" aria-label="Zoom in">+</button>
+        <button id="fit" type="button" data-copy="fit">Fit</button>
+      </div>
+      <aside id="profile" class="profile" aria-labelledby="person-name" hidden>
+        <button id="close" type="button" data-label="close" aria-label="Close details">×</button>
+        <h2 id="person-name"></h2>
+        <p id="person-meta"></p>
+        <p id="person-note"></p>
+      </aside>
+    </section>
+  </main>
+  <section class="workspace" id="local-preview" hidden>
+    <div class="start">
+      <div>
+        <h2>直接打开 HTML 只能预览 · This is a local file preview</h2>
+        <p>请打开线上页面开始录入。若要离线使用，请按 README 说明启动本地 HTTP 预览。</p>
+        <p>Use the online app to enter your family, or follow the README to start a local HTTP server.</p>
+      </div>
+      <div class="start-actions">
+        <a class="primary start-link" href="https://createwithhao.github.io/kinship-bloom/?lang=zh&amp;start=1">＋ 新建家谱</a>
+        <a class="start-link" href="https://createwithhao.github.io/kinship-bloom/?lang=en&amp;start=1">Create my tree</a>
+      </div>
+    </div>
+  </section>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title" data-copy="editorTitle">Enter your family</h2>
+      <p id="editor-hint"></p>
+      <label id="title-row"><span data-copy="familyTitle">Tree name (optional)</span><input id="family-title" maxlength="120"></label>
+      <label id="member-row" hidden><span data-copy="member">Person to enter</span><select id="member"></select></label>
+      <label id="parent-row" hidden><span data-copy="parent">Parent in this tree</span><select id="parent"></select></label>
+      <label><span id="name-label">Name</span><input id="member-name" maxlength="120" required></label>
+      <details id="extra">
+        <summary data-copy="extra">Optional: aliases and notes</summary>
+        <label><span data-copy="aliases">Aliases (separate with commas)</span><input id="aliases" maxlength="250"></label>
+        <label><span data-copy="note">Notes</span><textarea id="note" rows="3" maxlength="2000"></textarea></label>
+      </details>
+      <p class="save-note" data-copy="saveNote">This draft lives in this tab. Download its JSON before leaving; open it later to continue.</p>
+      <p id="editor-status" aria-live="polite"></p>
+      <div class="editor-actions">
+        <button class="primary" id="save-person" type="submit">Add</button>
+        <button id="download-draft" type="button" data-copy="download">Download JSON</button>
+        <button id="cancel-editor" type="button" data-copy="cancel">Cancel</button>
+        <button id="view-tree" type="button" data-copy="viewTree">View tree</button>
+      </div>
+    </form>
+  </dialog>
+  <footer><span data-copy="privacy">Demo data is fictional · Imported files stay in this browser</span></footer>
+  <script src="vendor/d3-7.9.2/dist/d3.min.js"></script>
+  <script src="vendor/pinyin-pro-3.29.5/dist/index.js"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('workspace').hidden = true;
+      document.getElementById('language').hidden = true;
+      document.getElementById('local-preview').hidden = false;
+    }
+  </script>
+  <script type="module">if (location.protocol !== 'file:') import('./app.mjs');</script>
+</body>
+</html>

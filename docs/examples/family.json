@@ -1,0 +1,39 @@
+{
+  "title": "吴氏世系 · 虚构演示",
+  "root": {
+    "id": "founder", "name": "吴润宁", "aliases": ["Wu Run-ning"],
+    "note": "润物无声，心境安宁。虚构样例中两条支系的共同祖先。",
+    "children": [
+      {
+        "id": "west", "name": "吴知禾", "aliases": ["Wu Zhihe"],
+        "note": "识得禾苗成长的不易，寓意珍重劳作、敬惜生命。",
+        "children": [
+          {
+            "id": "river", "name": "吴映晴", "aliases": ["Wu Yingqing"],
+            "note": "映照晴光，寓意思路明朗、心有希望。",
+            "children": [
+              {"id": "demo-west", "name": "吴嘉穗", "aliases": ["Wu Jiasui"], "note": "嘉美的穗实，寓意勤耕有获、年年丰足。"},
+              {"id": "camellia", "name": "吴怀真", "aliases": ["Wu Huaizhen"], "note": "心怀真诚，待人以真，做事守本。"}
+            ]
+          },
+          {"id": "brook", "name": "吴舒朗", "aliases": ["Wu Shulang"], "note": "舒展而明朗，寓意从容豁达。"}
+        ]
+      },
+      {
+        "id": "east", "name": "吴栖和", "aliases": ["Wu Qihe"],
+        "note": "安然栖居，与人和睦。",
+        "children": [
+          {"id": "cloud", "name": "吴允和", "aliases": ["Wu Yunhe"], "note": "允诺守信，处事和厚。"},
+          {
+            "id": "light", "name": "吴砚清", "aliases": ["Wu Yanqing"],
+            "note": "砚伴书香，寓意勤学而清正。",
+            "children": [
+              {"id": "morning", "name": "吴予宁", "aliases": ["Wu Yuning"], "note": "自己心安，也愿给身边的人带来安宁。"},
+              {"id": "demo-east", "name": "吴悦棠", "aliases": ["Wu Yuetang"], "note": "悦意常在，棠花有春；寓意欣悦温厚、生机常新。"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

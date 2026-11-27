@@ -1,0 +1,39 @@
+{
+  "title": "The Wells Family · Fictional example",
+  "root": {
+    "id": "founder", "name": "Robin Wells",
+    "note": "Robin evokes a spring songbird and the promise of a fresh start. Robin is the shared ancestor in this fictional tree.",
+    "children": [
+      {
+        "id": "west", "name": "Grace Wells",
+        "note": "Grace suggests kindness and generosity toward others.",
+        "children": [
+          {
+            "id": "river", "name": "Reed Wells",
+            "note": "A reed bends in the wind without breaking: a reminder of resilience.",
+            "children": [
+              {"id": "demo-west", "name": "Hope Wells", "note": "Hope is the belief that good things can grow from what we do today."},
+              {"id": "camellia", "name": "Joy Wells", "note": "Joy is the happiness we find and share in everyday life."}
+            ]
+          },
+          {"id": "brook", "name": "Sage Wells", "note": "Sage suggests wisdom and the habit of listening before speaking."}
+        ]
+      },
+      {
+        "id": "east", "name": "Rowan Wells",
+        "note": "The rowan tree suggests strong roots and room to grow.",
+        "children": [
+          {"id": "cloud", "name": "Laurel Wells", "note": "Laurel recalls a wreath of honor, earned through patient effort."},
+          {
+            "id": "light", "name": "Hazel Wells",
+            "note": "The hazel tree suggests shelter and the gifts of a good harvest.",
+            "children": [
+              {"id": "morning", "name": "Lily Wells", "note": "A lily in bloom suggests a fresh beginning."},
+              {"id": "demo-east", "name": "Iris Wells", "note": "The iris flower suggests color, curiosity, and the courage to grow."}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
