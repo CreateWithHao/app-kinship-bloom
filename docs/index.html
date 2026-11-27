@@ -18,7 +18,7 @@
     <section class="start" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title" data-copy="start">Start with yourself or an ancestor</h2>
-        <p id="start-hint" data-copy="startHint">Enter one name, then add parents, grandparents or children. No JSON file needed.</p>
+        <p id="start-hint" data-copy="startHint">Enter one name, then add ancestors or children. No JSON file needed.</p>
       </div>
       <div class="start-actions">
         <button class="primary" id="build" type="button" data-copy="build" disabled>＋ Create my family tree</button>
@@ -93,6 +93,15 @@
       <label id="title-row"><span data-copy="familyTitle">Tree name (optional)</span><input id="family-title" maxlength="120"></label>
       <label id="member-row" hidden><span data-copy="member">Person to enter</span><select id="member"></select></label>
       <label id="parent-row" hidden><span data-copy="parent">Parent in this tree</span><select id="parent"></select></label>
+      <label id="parent-role-row" hidden>
+        <span data-copy="parentRole">Relationship</span>
+        <select id="parent-role" required disabled>
+          <option value="" data-copy="chooseParentRole">Choose father or mother</option>
+          <option value="father" data-copy="father">Father</option>
+          <option value="mother" data-copy="mother">Mother</option>
+        </select>
+        <small class="save-note" data-copy="sameSurname">Choose the parent who shares this person's surname.</small>
+      </label>
       <label><span id="name-label">Name</span><input id="member-name" maxlength="120" required></label>
       <details id="extra">
         <summary data-copy="extra">Optional: aliases and notes</summary>
@@ -112,8 +121,12 @@
   <dialog id="relations" aria-labelledby="relations-title">
     <h2 id="relations-title"></h2>
     <div id="relationships">
+      <div class="editor-actions">
+        <button id="close-relations" type="button" data-copy="done">Done</button>
+        <button id="delete-self" type="button" data-copy="deleteSelf">Delete this node</button>
+      </div>
       <section class="relation-group" aria-labelledby="parents-title">
-        <h3 id="parents-title" data-copy="parents">Parents</h3>
+        <h3 id="parents-title" data-copy="parents">Parent in this tree</h3>
         <button id="add-parent" type="button" data-copy="addParent">＋ Add a parent</button>
         <ul id="parents-list"></ul>
       </section>
@@ -122,11 +135,10 @@
         <button id="add-child" type="button" data-copy="addChild">＋ Add a child</button>
         <ul id="children-list"></ul>
       </section>
-      <button id="close-relations" type="button" data-copy="done">Done</button>
     </div>
     <div id="delete-confirmation" hidden>
       <p id="delete-question"></p>
-      <p data-copy="deleteWarning">Only this person and their connections will be removed. Everyone else will stay in the tree.</p>
+      <p id="delete-warning"></p>
       <div class="editor-actions">
         <button id="confirm-delete" class="danger" type="button" data-copy="confirmDelete">Delete this person</button>
         <button id="cancel-delete" type="button" data-copy="cancel">Cancel</button>

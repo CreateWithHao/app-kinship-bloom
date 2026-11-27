@@ -16,24 +16,28 @@ const copy = {
     next: 'Now pick a second person.', tracing: 'Tracing the shared path…', connected: 'Shared ancestor: ', missing: 'No matching name.',
     noNote: 'No notes for this person.', generation: 'Generation ', badFile: 'Could not read this family-tree JSON.', loading: 'Loading the sample…',
     loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a JSON file.',
-    start: 'Start with yourself or an ancestor', startHint: 'Enter one name, then add parents, grandparents or children. No JSON file needed.',
-    resume: 'Keep building your family tree', resumeHint: 'Use the ± button beside a name to add or delete parents and children. Download JSON to keep your changes.',
+    start: 'Start with yourself or an ancestor', startHint: 'Enter one name, then add ancestors or children. No JSON file needed.',
+    resume: 'Keep building your family tree', resumeHint: 'Use ± beside a name to manage that person and their relatives. Download JSON to keep your changes.',
     build: '＋ Create my family tree', continue: 'Continue editing my tree', flower: 'Flower', download: 'Download JSON',
     rapeseed: 'Rapeseed (default)', plum: 'Plum blossom', lotus: 'Lotus', viewTree: 'View tree', cancel: 'Cancel',
     editorTitle: 'Create my family tree', startChoice: 'Who would you like to start with?', fromSelf: 'Start with myself', fromAncestor: 'Start with an ancestor',
     selfName: 'Your name', memberTitle: 'Add or edit family members', familyTitle: 'Tree name (optional)', member: 'Person to enter', parent: 'Parent in this tree',
     earliest: 'Earliest known ancestor', personName: 'Name', extra: 'Optional: aliases and notes', aliases: 'Aliases (separate with commas)', note: 'Notes',
-    selfHint: 'After creating your node, tap its ± button to add your parents. Then tap either parent’s ± button to add grandparents.',
+    selfHint: 'After creating your node, tap ± to add one parent who shares your surname. Repeat on that parent’s node to add an ancestor.',
     rootHint: 'Enter the earliest ancestor you know. Add descendants next.', memberHint: 'Choose someone already in the tree as the new person’s parent, or select an existing person to edit their details.',
     saveNote: 'This draft stays in this tab, not on a server. Download the JSON before leaving; open it later to continue.',
     rootButton: 'Create tree', addButton: 'Add person', editButton: 'Save changes', newPerson: '＋ Add a new person',
     entered: 'Entered: ', edited: 'Updated: ', unnamed: 'My family tree', downloadStarted: 'JSON download started.',
     replaceDraft: 'Replace your unsaved tree with this file? Cancel to keep it and download a copy first.',
     parentOf: 'Parent(s): ', ambiguous: 'More than one match. Choose the right person below.', noAncestor: 'No shared ancestor is recorded for these two people.',
-    nodeAction: 'Manage relatives of ', relationTitle: 'Relatives of ', parents: 'Parents', children: 'Children', done: 'Done',
+    nodeAction: 'Manage relatives of ', relationTitle: 'Manage node: ', parents: 'Parent in this tree', children: 'Children', done: 'Done',
     addParent: '＋ Add a parent', addChild: '＋ Add a child', addParentFor: 'Add a parent of ', addChildFor: 'Add a child of ',
-    parentLimit: 'Two parents are already recorded.', deleteNode: 'Delete', deleteQuestion: name => `Delete ${name}?`,
+    parentRole: 'Relationship', chooseParentRole: 'Choose father or mother', father: 'Father', mother: 'Mother',
+    sameSurname: 'Choose the parent who shares this person’s surname.',
+    parentLimit: 'One parent is already recorded.', legacyParents: 'This older file already contains multiple parents.',
+    deleteNode: 'Delete', deleteSelf: 'Delete this node', deleteQuestion: name => `Delete ${name}?`,
     deleteWarning: 'Only this person and their connections will be removed. Everyone else will stay in the tree.',
+    deleteWarningLast: 'This is the last person in the tree. Deleting this node returns you to the start screen.',
     confirmDelete: 'Delete this person', deleted: 'Deleted: ', nodeHint: 'Use the ± button by this person’s name to add relatives.'
   },
   zh: {
@@ -43,24 +47,28 @@ const copy = {
     next: '再选择一位人物。', tracing: '正在点亮亲缘连线…', connected: '共同祖先：', missing: '未找到匹配姓名。',
     noNote: '暂无备注。', generation: '世代：', badFile: '无法读取该家谱 JSON。', loading: '正在加载演示…',
     loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 JSON 文件。',
-    start: '从自己或祖辈开始建家谱', startHint: '只填一个名字，就能开始补录父母、祖辈和子女。不需要准备 JSON 文件。',
-    resume: '继续完善自己的家谱', resumeHint: '点人物节点旁的「±」，可增删父母或子女。下载 JSON 保存修改。',
+    start: '从自己或祖辈开始建家谱', startHint: '只填一个名字，就能开始补录祖辈或子女。不需要准备 JSON 文件。',
+    resume: '继续完善自己的家谱', resumeHint: '点人物节点旁的「±」，可管理该节点和亲属。下载 JSON 保存修改。',
     build: '＋ 新建我的家谱', continue: '继续编辑我的家谱', flower: '花型', download: '下载 JSON',
     rapeseed: '油菜花（默认）', plum: '梅花', lotus: '莲花', viewTree: '查看家谱', cancel: '取消',
     editorTitle: '新建我的家谱', startChoice: '第一步：从谁开始？', fromSelf: '从自己开始', fromAncestor: '从祖辈开始',
     selfName: '你的姓名', memberTitle: '添加或修改人物', familyTitle: '家谱名称（选填）', member: '要录入的人物', parent: '谱中的上一级',
     earliest: '已知最早的祖辈姓名', personName: '姓名', extra: '选填：别名和备注', aliases: '别名（用逗号分隔）', note: '备注',
-    selfHint: '建立自己的节点后，点旁边的「±」添加父母；再点父母节点旁的「±」，就能补录祖辈。',
+    selfHint: '建好自己的节点后，点「±」添加一位同姓的父亲或母亲，再从该节点往上补祖辈。',
     rootHint: '先填你知道的最早一位祖辈，建好后接着添加后代。', memberHint: '添加人物时，先选谱中已有的上一级；也可以选择已录入的人修改资料。',
     saveNote: '草稿只留在当前页面，不上传。离开前请下载 JSON，下次可打开文件继续录入。',
     rootButton: '建立家谱', addButton: '添加人物', editButton: '保存修改', newPerson: '＋ 添加新人物',
     entered: '已录入：', edited: '已更新：', unnamed: '我的家谱', downloadStarted: '已开始下载 JSON。',
     replaceDraft: '打开新文件会替换未保存的草稿。要先下载草稿，请选择取消。',
     parentOf: '上一级：', ambiguous: '有多个匹配，请在下方选择要找的人。', noAncestor: '家谱中暂未记录这两人的共同祖先。',
-    nodeAction: '增删亲属：', relationTitle: '亲属管理：', parents: '上一级 · 父母', children: '下一级 · 子女', done: '完成',
-    addParent: '＋ 添加上一级（父母）', addChild: '＋ 添加下一级（子女）', addParentFor: '添加上一级：', addChildFor: '添加下一级：',
-    parentLimit: '已录入两位父母。', deleteNode: '删除节点', deleteQuestion: name => `确定删除「${name}」？`,
+    nodeAction: '增删亲属：', relationTitle: '节点管理：', parents: '上一级 · 父亲或母亲', children: '下一级 · 子女', done: '完成',
+    addParent: '＋ 添加上一级', addChild: '＋ 添加下一级（子女）', addParentFor: '添加上一级：', addChildFor: '添加下一级：',
+    parentRole: '与当前人物的关系', chooseParentRole: '请选择父亲或母亲', father: '父亲', mother: '母亲',
+    sameSurname: '请选择与当前人物同姓的父亲或母亲。',
+    parentLimit: '已录入一位上级，不可再添加。', legacyParents: '旧文件已有多位上级，不可再添加。',
+    deleteNode: '删除节点', deleteSelf: '删除当前节点', deleteQuestion: name => `确定删除「${name}」？`,
     deleteWarning: '只删除此人及与其相连的关系。其他人物全部保留，不会自动改接。',
+    deleteWarningLast: '这是家谱中最后一个节点。删除后将回到新建入口。',
     confirmDelete: '确认删除此人', deleted: '已删除：', nodeHint: '点该节点旁的「±」，开始添加亲属。'
   }
 };
@@ -375,6 +383,10 @@ function editorFields(id = '', parentId = null) {
   $('title-row').hidden = Boolean(draft);
   $('member-row').hidden = !draft || Boolean(relative);
   $('parent-row').hidden = !draft || Boolean(relative) || Boolean(id);
+  const addingParent = relative && relatedEntry.direction === 'parent';
+  $('parent-role-row').hidden = !addingParent;
+  $('parent-role').disabled = !addingParent;
+  $('parent-role').value = '';
   $('view-tree').hidden = !draft || Boolean(relative);
   $('cancel-editor').hidden = Boolean(draft) && !relative;
   $('download-draft').hidden = !draft || Boolean(relative);
@@ -423,7 +435,7 @@ $('editor-form').onsubmit = event => {
   workingUnsaved = true;
   if (relatedEntry) {
     const { anchorId, direction } = relatedEntry;
-    showTree(addRelatedPerson(workingTree, anchorId, direction, { name, aliases, note }).tree);
+    showTree(addRelatedPerson(workingTree, anchorId, direction, { name, aliases, note, parentRole: $('parent-role').value }).tree);
     status('entered', name);
     $('editor').close();
     openRelations(workingTree.nodes.get(anchorId));
@@ -452,9 +464,9 @@ function focusNodeAction(id) {
 function populateRelations() {
   const person = workingTree.nodes.get(relationId);
   $('relations-title').textContent = t('relationTitle') + person.name;
-  const limit = person.parents.length >= 2;
-  $('add-parent').disabled = limit;
-  $('add-parent').textContent = t(limit ? 'parentLimit' : 'addParent');
+  const count = person.parents.length;
+  $('add-parent').disabled = count > 0;
+  $('add-parent').textContent = t(count > 1 ? 'legacyParents' : count ? 'parentLimit' : 'addParent');
   $('relationships').hidden = false;
   $('delete-confirmation').hidden = true;
   for (const group of ['parents', 'children']) {
@@ -463,22 +475,25 @@ function populateRelations() {
     for (const relative of person[group]) {
       const row = document.createElement('li');
       const name = document.createElement('span');
-      name.textContent = relative.name;
+      name.textContent = relative.name + (group === 'parents' && person.parentRole ? ' · ' + t(person.parentRole) : '');
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = t('deleteNode');
       remove.setAttribute('aria-label', t('deleteNode') + ': ' + relative.name);
-      remove.onclick = () => {
-        deletionId = relative.id;
-        $('delete-question').textContent = t('deleteQuestion')(relative.name);
-        $('relationships').hidden = true;
-        $('delete-confirmation').hidden = false;
-        $('cancel-delete').focus();
-      };
+      remove.onclick = () => askDelete(relative.id);
       row.append(name, remove);
       list.append(row);
     }
   }
+}
+
+function askDelete(id) {
+  deletionId = id;
+  $('delete-question').textContent = t('deleteQuestion')(workingTree.nodes.get(id).name);
+  $('delete-warning').textContent = t(workingTree.nodes.size === 1 ? 'deleteWarningLast' : 'deleteWarning');
+  $('relationships').hidden = true;
+  $('delete-confirmation').hidden = false;
+  $('cancel-delete').focus();
 }
 
 function openRelations(person) {
@@ -493,14 +508,39 @@ for (const direction of ['parent', 'child']) {
   };
 }
 $('close-relations').onclick = () => { $('relations').close(); focusNodeAction(relationId); };
+$('delete-self').onclick = () => askDelete(relationId);
 $('cancel-delete').onclick = () => { populateRelations(); $('close-relations').focus(); };
 $('confirm-delete').onclick = () => {
   const name = workingTree.nodes.get(deletionId).name;
-  showTree(removePerson(workingTree, deletionId));
-  workingUnsaved = true;
+  const next = removePerson(workingTree, deletionId);
+  if (!next) {
+    $('relations').close();
+    workingTree = undefined;
+    workingUnsaved = false;
+    const example = $('example').value;
+    if (samples[example]) showDataset(samples[example], example);
+    else {
+      tree = findNames = undefined;
+      version++;
+      graph.selectAll('*').remove();
+      $('tree-title').textContent = '';
+      $('profile').hidden = $('results').hidden = true;
+      $('download').disabled = true;
+      updateStart();
+    }
+    $('build').focus();
+  } else {
+    showTree(next);
+    workingUnsaved = true;
+    if (deletionId === relationId) {
+      $('relations').close();
+      focusNodeAction(next.root.id);
+    } else {
+      populateRelations();
+      $('close-relations').focus();
+    }
+  }
   status('deleted', name);
-  populateRelations();
-  $('close-relations').focus();
 };
 
 $('open').onclick = () => $('json').click();

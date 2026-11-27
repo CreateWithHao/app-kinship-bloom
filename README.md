@@ -21,7 +21,7 @@ Both families are fictional. **Wells** calls to mind a shared source of water. H
 ## Build your own tree
 
 1. At the top, click **＋ Create my family tree** and choose **Start with myself** or **Start with an ancestor**. Enter one name. No file or tree title is required.
-2. Use **±** beside any name in your tree to add a parent or child, or delete a listed relative. Each person can have up to two parents; repeat on either parent's node to add grandparents. Deleting a person requires confirmation and leaves everyone else in the tree. To edit a person's details, use **Continue editing my tree**.
+2. Use **±** beside any name to add children or one parent with the same surname, either the father or the mother. Once a parent is recorded, another cannot be added. To remove the selected person, use **Delete this node**; you can also delete a listed relative. Deletion requires confirmation and leaves everyone else in the tree. To update someone's details, use **Continue editing my tree**.
 3. Click **View tree** and select two names. Search results show generation and parent to help tell people with the same name apart.
 4. Choose **Rapeseed** (the default), **Plum blossom**, or **Lotus**, then **Download JSON**. The file keeps both your tree and your flower choice.
 
@@ -29,7 +29,7 @@ Your draft stays in this tab. **Download it before leaving**, then **Open existi
 
 ### JSON format
 
-New trees use a `people` array. Each person needs a unique `id` and a `name`, and can refer to up to two other IDs in `parents`. The optional `focusId` is the starting person:
+New trees use a `people` array. Each person needs a unique `id` and a `name`, and can list one ID in `parents`, with an optional `parentRole` of `father` or `mother`. The optional `focusId` is the starting person:
 
 ```json
 {
@@ -37,14 +37,13 @@ New trees use a `people` array. Each person needs a unique `id` and a `name`, an
   "flower": "rapeseed",
   "focusId": "me",
   "people": [
-    { "id": "me", "name": "Hope Wells", "parents": ["robin", "ash"] },
-    { "id": "robin", "name": "Robin Wells" },
-    { "id": "ash", "name": "Ash Wells" }
+    { "id": "me", "name": "Hope Wells", "parents": ["robin"], "parentRole": "mother" },
+    { "id": "robin", "name": "Robin Wells" }
   ]
 }
 ```
 
-`aliases`, `note`, and a zero-based `generation` are optional on each person. `flower` may be `rapeseed`, `plum`, or `lotus`. Older `root`/`children` JSON files, including the [English sample](docs/examples/family.en.json) and the [Chinese sample](docs/examples/family.json), still open. Using **±** on a legacy tree upgrades its next download to the `people` format. This is not a GEDCOM importer.
+`aliases`, `note`, and a zero-based `generation` are optional on each person. `flower` may be `rapeseed`, `plum`, or `lotus`. Older `root`/`children` JSON files, including the [English sample](docs/examples/family.en.json) and the [Chinese sample](docs/examples/family.json), still open. Using **±** on a legacy tree upgrades its next download to the `people` format. Parents already present in an older file are preserved; no further parents can be added to that person. This is not a GEDCOM importer.
 
 ## Deploy and contribute
 

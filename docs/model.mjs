@@ -1,4 +1,5 @@
 export const flowers = Object.freeze({ rapeseed: 'flower.svg', plum: 'plum.svg', lotus: 'lotus.svg' });
+const parentRoles = ['father', 'mother'];
 
 function readPerson(raw, nodes) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('Expected a person object');
@@ -13,7 +14,7 @@ function readPerson(raw, nodes) {
   return person;
 }
 
-// Accepts both nested JSON and the two-parent format used for node editing.
+// Accepts nested JSON and flat records, including older files with two parents.
 export function indexTree(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw Error('Expected a tree object');
   const nodes = new Map();
@@ -48,6 +49,7 @@ function indexPedigree(payload, meta) {
     }
     node.parents = ids.map(id => nodes.get(id));
     node.parent = node.parents[0] ?? null;
+    node.parentRole = ids.length === 1 && parentRoles.includes(raw.parentRole) ? raw.parentRole : null;
     node.parents.forEach(parent => parent.children.push(node));
     pending.set(node, ids.length);
     if (!ids.length) ordered.push(node);
@@ -105,6 +107,7 @@ function pedigreeRecord(tree) {
     title: tree.title, flower: tree.flower, focusId: tree.root.id,
     people: [...tree.nodes.values()].map(person => ({
       ...personRecord(person), ...(person.parents.length && { parents: person.parents.map(parent => parent.id) }),
+      ...(person.parentRole && { parentRole: person.parentRole }),
       ...(person.generation !== null && { generation: person.generation })
     }))
   };
@@ -155,7 +158,7 @@ export function savePerson(tree, { id, parentId, name, aliases = [], note = '' }
   return { tree: next, person: next.nodes.get(id) };
 }
 
-export function addRelatedPerson(tree, anchorId, direction, { name, aliases = [], note = '' }) {
+export function addRelatedPerson(tree, anchorId, direction, { name, aliases = [], note = '', parentRole }) {
   const payload = pedigreeRecord(tree);
   const anchor = payload.people.find(person => person.id === anchorId);
   if (!anchor) throw Error('Choose a person already in the tree');
@@ -163,7 +166,12 @@ export function addRelatedPerson(tree, anchorId, direction, { name, aliases = []
   while (tree.nodes.has('person-' + i)) i++;
   const id = 'person-' + i;
   const person = { id, name, aliases, note };
-  if (direction === 'parent') (anchor.parents ??= []).push(id);
+  if (direction === 'parent') {
+    if (anchor.parents?.length) throw Error('Only one parent can be added per person');
+    if (!parentRoles.includes(parentRole)) throw Error('Choose father or mother');
+    anchor.parents = [id];
+    anchor.parentRole = parentRole;
+  }
   else if (direction === 'child') person.parents = [anchorId];
   else throw Error('Choose parent or child');
   payload.people.push(person);
@@ -172,7 +180,8 @@ export function addRelatedPerson(tree, anchorId, direction, { name, aliases = []
 }
 
 export function removePerson(tree, id) {
-  if (!tree.nodes.has(id) || tree.nodes.size < 2) throw Error('Choose a person other than the last remaining person');
+  if (!tree.nodes.has(id)) throw Error('Unknown person');
+  if (tree.nodes.size === 1) return null;
   const payload = pedigreeRecord(tree);
   payload.people = payload.people.filter(person => person.id !== id).map(person => ({
     ...person, parents: person.parents?.filter(parentId => parentId !== id)

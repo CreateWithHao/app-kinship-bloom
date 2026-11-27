@@ -79,6 +79,7 @@ button:disabled, select:disabled { cursor: default; opacity: .45; }
 .relation-group li button { flex-shrink: 0; }
 .danger { background: #542e29; border-color: #b65b54; }
 .editor-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+#relationships > .editor-actions { margin-top: 12px; }
 .save-note { color: var(--muted); }
 #editor-status { color: var(--stem); }
 footer { padding: 11px 24px 20px; }
