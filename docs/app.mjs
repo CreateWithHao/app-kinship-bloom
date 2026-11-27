@@ -12,8 +12,8 @@ const copy = {
   en: {
     tagline: 'Two names. One shared path.', open: 'Open existing JSON', demo: 'Play demo', search: 'Search a name or pinyin', find: 'Find',
     placeholder: 'e.g. Iris Wells', example: 'Demo family', fit: 'Fit', zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close details', diagram: 'Family tree diagram',
-    privacy: 'Demo data is fictional · Imported files stay in this browser', choose: 'Pick two people to see how they connect.',
-    next: 'Now pick a second person.', tracing: 'Tracing the shared path…', connected: 'Shared ancestor: ', missing: 'No matching name.',
+    privacy: 'Demo data is fictional · Imported files stay in this browser', choose: 'Search for two people in turn and select their results to see the connection.',
+    next: 'Now search for a second person.', tracing: 'Tracing the shared path…', connected: 'Shared ancestor: ', missing: 'No matching name.',
     noNote: 'No notes for this person.', generation: 'Generation ', badFile: 'Could not read this family-tree JSON.', loading: 'Loading the sample…',
     loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a JSON file.',
     start: 'Start with yourself or an ancestor', startHint: 'Enter one name, then add ancestors or children. No JSON file needed.',
@@ -43,8 +43,8 @@ const copy = {
   zh: {
     tagline: '两个名字，一条亲缘线。', open: '打开已有 JSON', demo: '播放演示', search: '搜索姓名或拼音', find: '查找',
     placeholder: '例如：吴悦棠 / wu yuetang', example: '选择演示家谱', fit: '适应画面', zoomIn: '放大', zoomOut: '缩小', close: '关闭详情', diagram: '家谱树图',
-    privacy: '演示数据为虚构 · 导入的文件只在本浏览器读取', choose: '依次选择两个人，查看亲缘连线。',
-    next: '再选择一位人物。', tracing: '正在点亮亲缘连线…', connected: '共同祖先：', missing: '未找到匹配姓名。',
+    privacy: '演示数据为虚构 · 导入的文件只在本浏览器读取', choose: '依次搜索两个人名并选中结果，查看亲缘连线。',
+    next: '已选定一人。再搜索另一个人名。', tracing: '正在点亮亲缘连线…', connected: '共同祖先：', missing: '未找到匹配姓名。',
     noNote: '暂无备注。', generation: '世代：', badFile: '无法读取该家谱 JSON。', loading: '正在加载演示…',
     loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 JSON 文件。',
     start: '从自己或祖辈开始建家谱', startHint: '只填一个名字，就能开始补录祖辈或子女。不需要准备 JSON 文件。',
@@ -82,6 +82,7 @@ let workingUnsaved = false;
 let relationId, deletionId, relatedEntry;
 const samples = {};
 let expanded = new Set(), selected = [], visible = [], routeNodes = [];
+let lastSearch = null, profilePerson = null, profileWaiting = false;
 let version = 0, demoDataset = null;
 let message = ['loading', ''];
 function status(key, detail = '') {
@@ -123,12 +124,11 @@ function showTree(next, example = null) {
   $('flower').value = next.flower;
   $('flower-preview').src = flowers[next.flower];
   $('download').disabled = false;
-  selected = [];
+  clearComparison();
   expanded = new Set([...tree.nodes.values()].filter(person => tree.nodes.size <= 60 || person.depth < 2).map(person => person.id));
   $('tree-title').textContent = tree.title;
   $('search').value = '';
   $('results').hidden = true;
-  $('profile').hidden = true;
   draw();
   fit(visible, 0);
   status('choose');
@@ -198,17 +198,8 @@ function draw(route = null, animated = false) {
   }
   points.append('circle').attr('class', 'node-dot')
     .classed('closed', d => !tree.kind && d.data.children.length > 0 && !expanded.has(d.data.id))
-    .attr('r', 6).on('click', (event, d) => {
-      if (tree.kind || !d.data.children.length) return choose(d.data);
-      if (expanded.has(d.data.id)) expanded.delete(d.data.id);
-      else expanded.add(d.data.id);
-      selected = [];
-      $('profile').hidden = true;
-      draw();
-      fit(visible, reducedMotion.matches ? 0 : 240);
-      status('choose');
-    });
-  points.append('text').attr('class', 'node-name').on('click', (event, d) => choose(d.data))
+    .attr('r', 6).on('click', (event, d) => inspectDot(d.data));
+  points.append('text').attr('class', 'node-name').on('click', (event, d) => inspect(d.data))
     .each(function (d) {
       const letters = Array.from(d.data.name);
       const length = letters.some(x => /\p{Script=Han}/u.test(x)) ? 7 : 14;
@@ -250,10 +241,57 @@ function fit(nodes, duration) {
   screen.call(camera.transform, transform);
 }
 
-function choose(person, withPerson = null) {
+function hideProfile() {
+  profilePerson = null;
+  $('profile').hidden = true;
+}
+
+function clearComparison() {
+  lastSearch = null;
+  selected = [];
+  profileWaiting = false;
+  hideProfile();
+}
+
+function renderProfile() {
+  if (!profilePerson) return;
+  const person = profilePerson;
+  $('person-name').textContent = person.name;
+  $('person-meta').textContent = person.aliases.join(' · ') || t('generation') + (person.row + 1);
+  $('person-note').textContent = person.note || t('noNote');
+  $('profile').hidden = false;
+}
+
+function inspect(person) {
+  profilePerson = person;
+  if (!profileWaiting) renderProfile();
+}
+
+function inspectDot(person) {
+  inspect(person);
+  if (tree.kind || !person.children.length || profileWaiting) return;
+  if (expanded.has(person.id)) {
+    // Keep branches required by the current search path visible.
+    for (const endpoint of selected) {
+      for (let ancestor = endpoint.parent; ancestor; ancestor = ancestor.parent) if (ancestor === person) return;
+    }
+    expanded.delete(person.id);
+  } else expanded.add(person.id);
+  draw(kinship(...selected));
+  fit(routeNodes.length ? routeNodes : visible, reducedMotion.matches ? 0 : 240);
+}
+
+function selectSearchResult(person) {
+  const previous = lastSearch;
+  lastSearch = person;
+  compare(person, previous);
+}
+
+function compare(person, previous) {
   $('results').hidden = true;
   $('profile').hidden = true;
-  const previous = withPerson ?? selected.at(-1);
+  profilePerson = person;
+  profileWaiting = true;
   selected = previous && previous !== person ? [previous, person] : [person];
   if (!tree.kind) for (const endpoint of selected) {
     for (let ancestor = endpoint.parent; ancestor; ancestor = ancestor.parent) expanded.add(ancestor.id);
@@ -272,10 +310,8 @@ function choose(person, withPerson = null) {
   status(route ? 'tracing' : selected.length === 2 ? 'noAncestor' : 'next');
   const reveal = () => {
     if (stamp !== version) return;
-    $('person-name').textContent = person.name;
-    $('person-meta').textContent = person.aliases.length ? person.aliases.join(' · ') : t('generation') + (person.row + 1);
-    $('person-note').textContent = person.note || t('noNote');
-    $('profile').hidden = false;
+    profileWaiting = false;
+    renderProfile();
     if (route) status('connected', route.ancestor.name);
     if (matchMedia('(max-width: 650px)').matches) fit(visiblePath, 0);
   };
@@ -297,7 +333,7 @@ function showResults() {
     const alt = document.createElement('small');
     alt.textContent = [person.aliases[0], t('generation') + (person.row + 1), parentCaption(person)].filter(Boolean).join(' · ');
     button.append(alt);
-    button.addEventListener('click', () => choose(person));
+    button.addEventListener('click', () => selectSearchResult(person));
     results.append(button);
   }
 }
@@ -307,33 +343,28 @@ $('search').addEventListener('compositionend', showResults);
 $('search-form').addEventListener('submit', event => {
   event.preventDefault();
   const matches = findNames?.($('search').value, 2);
-  if (matches?.length === 1) choose(matches[0]);
+  if (matches?.length === 1) selectSearchResult(matches[0]);
   else if (matches?.length > 1) { showResults(); status('ambiguous'); }
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || event.isComposing || $('editor').open || $('relations').open || !tree) return;
   $('results').hidden = true;
-  $('profile').hidden = true;
-  selected = [];
+  clearComparison();
   draw();
   status('choose');
 });
 document.addEventListener('click', event => { if (!event.target.closest('#search-form')) $('results').hidden = true; });
-$('close').onclick = () => { $('profile').hidden = true; };
+$('close').onclick = hideProfile;
 $('language').onclick = () => {
   lang = lang === 'en' ? 'zh' : 'en';
   translate();
-  if (!$('profile').hidden && selected.length) {
-    const person = selected.at(-1);
-    $('person-meta').textContent = person.aliases.join(' · ') || t('generation') + (person.row + 1);
-    $('person-note').textContent = person.note || t('noNote');
-  }
+  if (!$('profile').hidden) renderProfile();
 };
 $('demo').onclick = () => {
   const example = $('example').value;
   if (!samples[example]) return;
   if (demoDataset !== example) showDataset(samples[example], example);
-  choose(tree.nodes.get('demo-east'), tree.nodes.get('demo-west'));
+  compare(tree.nodes.get('demo-east'), tree.nodes.get('demo-west'));
 };
 $('example').onchange = () => {
   const example = $('example').value;
@@ -522,9 +553,10 @@ $('confirm-delete').onclick = () => {
     else {
       tree = findNames = undefined;
       version++;
+      clearComparison();
       graph.selectAll('*').remove();
       $('tree-title').textContent = '';
-      $('profile').hidden = $('results').hidden = true;
+      $('results').hidden = true;
       $('download').disabled = true;
       updateStart();
     }

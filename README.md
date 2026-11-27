@@ -1,6 +1,6 @@
 # 🌼 Kinship Bloom
 
-**Two names. One shared path.** Pick any two people in a family tree: their branches light up from their nearest shared ancestor, then the two names bloom.
+**Two names. One shared path.** Search for two people in turn: their branches light up from their nearest shared ancestor, then the two names bloom.
 
 [简体中文](README.zh-CN.md) · [Play online](https://createwithhao.github.io/kinship-bloom/?lang=en) · [Create my family tree](https://createwithhao.github.io/kinship-bloom/?lang=en&start=1) · [Chinese demo GIF](assets/demo.zh-CN.gif)
 
@@ -22,7 +22,7 @@ Both families are fictional. **Wells** calls to mind a shared source of water. H
 
 1. At the top, click **＋ Create my family tree** and choose **Start with myself** or **Start with an ancestor**. Enter one name. No file or tree title is required.
 2. Use **±** beside any name to add children or one parent with the same surname, either the father or the mother. Once a parent is recorded, another cannot be added. To remove the selected person, use **Delete this node**; you can also delete a listed relative. Deletion requires confirmation and leaves everyone else in the tree. To update someone's details, use **Continue editing my tree**.
-3. Click **View tree** and select two names. Search results show generation and parent to help tell people with the same name apart.
+3. Click **View tree**, then search for and select one person, followed by another. Only confirmed search results count toward the connection; clicking a name in the diagram just opens that person's details. Search results show generation and parent to distinguish people with the same name.
 4. Choose **Rapeseed** (the default), **Plum blossom**, or **Lotus**, then **Download JSON**. The file keeps both your tree and your flower choice.
 
 Your draft stays in this tab. **Download it before leaving**, then **Open existing JSON** to continue next time. Trying an example does not erase the draft; click **Continue editing my tree** to return. The app does not upload imported files or drafts. **Only deploy data you intend to make public:** files served by a public GitHub Pages site can be downloaded.
