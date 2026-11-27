@@ -1,4 +1,4 @@
-import { indexTree, kinship, makeSearch, pathTo, flowers, exportTree, savePerson } from './model.mjs';
+import { indexTree, kinship, makeSearch, flowers, exportTree, savePerson, addRelatedPerson, removePerson } from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const { d3, pinyinPro } = window;
@@ -16,18 +16,25 @@ const copy = {
     next: 'Now pick a second person.', tracing: 'Tracing the shared path…', connected: 'Shared ancestor: ', missing: 'No matching name.',
     noNote: 'No notes for this person.', generation: 'Generation ', badFile: 'Could not read this family-tree JSON.', loading: 'Loading the sample…',
     loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a JSON file.',
-    start: 'Start with one ancestor', startHint: 'Enter the earliest ancestor you know, then add children one at a time. No JSON file needed.',
-    resume: 'Keep building your family tree', resumeHint: 'Continue adding or editing people. Download the JSON to save your tree and flower choice.',
+    start: 'Start with yourself or an ancestor', startHint: 'Enter one name, then add parents, grandparents or children. No JSON file needed.',
+    resume: 'Keep building your family tree', resumeHint: 'Use the ± button beside a name to add or delete parents and children. Download JSON to keep your changes.',
     build: '＋ Create my family tree', continue: 'Continue editing my tree', flower: 'Flower', download: 'Download JSON',
     rapeseed: 'Rapeseed (default)', plum: 'Plum blossom', lotus: 'Lotus', viewTree: 'View tree', cancel: 'Cancel',
-    editorTitle: 'Add your first ancestor', memberTitle: 'Add or edit family members', familyTitle: 'Tree name (optional)', member: 'Person to enter', parent: 'Parent in this tree',
+    editorTitle: 'Create my family tree', startChoice: 'Who would you like to start with?', fromSelf: 'Start with myself', fromAncestor: 'Start with an ancestor',
+    selfName: 'Your name', memberTitle: 'Add or edit family members', familyTitle: 'Tree name (optional)', member: 'Person to enter', parent: 'Parent in this tree',
     earliest: 'Earliest known ancestor', personName: 'Name', extra: 'Optional: aliases and notes', aliases: 'Aliases (separate with commas)', note: 'Notes',
-    rootHint: 'A name is enough to start. After creating the tree, you can add the next person here.', memberHint: 'Choose someone already in the tree as the new person’s parent, or select an existing person to edit their details.',
+    selfHint: 'After creating your node, tap its ± button to add your parents. Then tap either parent’s ± button to add grandparents.',
+    rootHint: 'Enter the earliest ancestor you know. Add descendants next.', memberHint: 'Choose someone already in the tree as the new person’s parent, or select an existing person to edit their details.',
     saveNote: 'This draft stays in this tab, not on a server. Download the JSON before leaving; open it later to continue.',
     rootButton: 'Create tree', addButton: 'Add person', editButton: 'Save changes', newPerson: '＋ Add a new person',
     entered: 'Entered: ', edited: 'Updated: ', unnamed: 'My family tree', downloadStarted: 'JSON download started.',
     replaceDraft: 'Replace your unsaved tree with this file? Cancel to keep it and download a copy first.',
-    parentOf: 'Parent: ', ambiguous: 'More than one match. Choose the right person below.'
+    parentOf: 'Parent(s): ', ambiguous: 'More than one match. Choose the right person below.', noAncestor: 'No shared ancestor is recorded for these two people.',
+    nodeAction: 'Manage relatives of ', relationTitle: 'Relatives of ', parents: 'Parents', children: 'Children', done: 'Done',
+    addParent: '＋ Add a parent', addChild: '＋ Add a child', addParentFor: 'Add a parent of ', addChildFor: 'Add a child of ',
+    parentLimit: 'Two parents are already recorded.', deleteNode: 'Delete', deleteQuestion: name => `Delete ${name}?`,
+    deleteWarning: 'Only this person and their connections will be removed. Everyone else will stay in the tree.',
+    confirmDelete: 'Delete this person', deleted: 'Deleted: ', nodeHint: 'Use the ± button by this person’s name to add relatives.'
   },
   zh: {
     tagline: '两个名字，一条亲缘线。', open: '打开已有 JSON', demo: '播放演示', search: '搜索姓名或拼音', find: '查找',
@@ -36,18 +43,25 @@ const copy = {
     next: '再选择一位人物。', tracing: '正在点亮亲缘连线…', connected: '共同祖先：', missing: '未找到匹配姓名。',
     noNote: '暂无备注。', generation: '世代：', badFile: '无法读取该家谱 JSON。', loading: '正在加载演示…',
     loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 JSON 文件。',
-    start: '从一位祖辈开始建家谱', startHint: '先填你知道的最早一位祖辈，再逐个添加后代。不需要准备 JSON 文件。',
-    resume: '继续完善自己的家谱', resumeHint: '可以继续添加或修改人物。下载 JSON，就能保存家谱和所选花型。',
+    start: '从自己或祖辈开始建家谱', startHint: '只填一个名字，就能开始补录父母、祖辈和子女。不需要准备 JSON 文件。',
+    resume: '继续完善自己的家谱', resumeHint: '点人物节点旁的「±」，可增删父母或子女。下载 JSON 保存修改。',
     build: '＋ 新建我的家谱', continue: '继续编辑我的家谱', flower: '花型', download: '下载 JSON',
     rapeseed: '油菜花（默认）', plum: '梅花', lotus: '莲花', viewTree: '查看家谱', cancel: '取消',
-    editorTitle: '录入第一位祖辈', memberTitle: '添加或修改人物', familyTitle: '家谱名称（选填）', member: '要录入的人物', parent: '谱中的上一级',
+    editorTitle: '新建我的家谱', startChoice: '第一步：从谁开始？', fromSelf: '从自己开始', fromAncestor: '从祖辈开始',
+    selfName: '你的姓名', memberTitle: '添加或修改人物', familyTitle: '家谱名称（选填）', member: '要录入的人物', parent: '谱中的上一级',
     earliest: '已知最早的祖辈姓名', personName: '姓名', extra: '选填：别名和备注', aliases: '别名（用逗号分隔）', note: '备注',
-    rootHint: '只填姓名就能开始。建好后，可以接着在这里添加下一位人物。', memberHint: '添加人物时，先选谱中已有的上一级；也可以选择已录入的人修改资料。',
+    selfHint: '建立自己的节点后，点旁边的「±」添加父母；再点父母节点旁的「±」，就能补录祖辈。',
+    rootHint: '先填你知道的最早一位祖辈，建好后接着添加后代。', memberHint: '添加人物时，先选谱中已有的上一级；也可以选择已录入的人修改资料。',
     saveNote: '草稿只留在当前页面，不上传。离开前请下载 JSON，下次可打开文件继续录入。',
     rootButton: '建立家谱', addButton: '添加人物', editButton: '保存修改', newPerson: '＋ 添加新人物',
     entered: '已录入：', edited: '已更新：', unnamed: '我的家谱', downloadStarted: '已开始下载 JSON。',
     replaceDraft: '打开新文件会替换未保存的草稿。要先下载草稿，请选择取消。',
-    parentOf: '上一级：', ambiguous: '有多个匹配，请在下方选择要找的人。'
+    parentOf: '上一级：', ambiguous: '有多个匹配，请在下方选择要找的人。', noAncestor: '家谱中暂未记录这两人的共同祖先。',
+    nodeAction: '增删亲属：', relationTitle: '亲属管理：', parents: '上一级 · 父母', children: '下一级 · 子女', done: '完成',
+    addParent: '＋ 添加上一级（父母）', addChild: '＋ 添加下一级（子女）', addParentFor: '添加上一级：', addChildFor: '添加下一级：',
+    parentLimit: '已录入两位父母。', deleteNode: '删除节点', deleteQuestion: name => `确定删除「${name}」？`,
+    deleteWarning: '只删除此人及与其相连的关系。其他人物全部保留，不会自动改接。',
+    confirmDelete: '确认删除此人', deleted: '已删除：', nodeHint: '点该节点旁的「±」，开始添加亲属。'
   }
 };
 const params = new URLSearchParams(location.search);
@@ -57,6 +71,7 @@ const t = key => copy[lang][key];
 
 let tree, findNames, workingTree;
 let workingUnsaved = false;
+let relationId, deletionId, relatedEntry;
 const samples = {};
 let expanded = new Set(), selected = [], visible = [], routeNodes = [];
 let version = 0, demoDataset = null;
@@ -80,6 +95,8 @@ function translate() {
   $('language').textContent = lang === 'zh' ? 'English' : '简体中文';
   $('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换至简体中文');
   updateStart();
+  screen.attr('aria-label', t('diagram'));
+  graph.selectAll('.node-action').attr('aria-label', node => t('nodeAction') + node.data.name);
   status(...message);
 }
 
@@ -93,6 +110,7 @@ function showTree(next, example = null) {
   findNames = lookup;
   demoDataset = example;
   if (example === null) workingTree = next;
+  screen.attr('aria-hidden', example === null ? null : 'true');
   updateStart();
   $('flower').value = next.flower;
   $('flower-preview').src = flowers[next.flower];
@@ -115,32 +133,50 @@ function curve({ source, target }) {
   return `M${x},${y - 7} C${x},${mid} ${ex},${mid} ${ex},${ey + 7}`;
 }
 
+function layout() {
+  const pedigree = tree.kind === 'pedigree';
+  const root = pedigree ? { children: [...tree.nodes.values()].filter(person => !person.parent) } : tree.root;
+  const hierarchy = d3.hierarchy(root, person => pedigree
+    ? person.children.filter(child => person === root || child.parent === person)
+    : expanded.has(person.id) ? person.children : null);
+  d3.tree().nodeSize([126, 124])(hierarchy);
+  const nodes = pedigree ? hierarchy.descendants().slice(1) : hierarchy.descendants();
+  const positions = new Map(nodes.map(node => [node.data, node]));
+  const rows = d3.group(nodes, node => node.data.row);
+  for (const [row, line] of [...rows].sort(([a], [b]) => a - b)) {
+    for (const node of line) {
+      node.y = -row * 124;
+      if (node.data.parents.length === 2) node.x = d3.mean(node.data.parents, parent => positions.get(parent).x);
+    }
+    line.sort((a, b) => a.x - b.x);
+    for (let i = 1; i < line.length; i++) line[i].x = Math.max(line[i].x, line[i - 1].x + 126);
+  }
+  return { nodes, links: nodes.flatMap(target => target.data.parents.flatMap(parent => {
+    const source = positions.get(parent);
+    return source ? [{ source, target }] : [];
+  })) };
+}
+
+const edgeKey = (parent, child) => JSON.stringify([parent.id, child.id]);
+
 function draw(route = null, animated = false) {
   version++;
   graph.selectAll('*').remove();
-  const hierarchy = d3.hierarchy(tree.root, person => expanded.has(person.id) ? person.children : null);
-  d3.tree().nodeSize([126, 124])(hierarchy);
-  const rows = d3.group(hierarchy.descendants(), node => node.data.row);
-  for (const [row, nodes] of rows) {
-    nodes.sort((a, b) => a.x - b.x);
-    nodes.forEach((node, i) => {
-      node.y = -row * 124;
-      if (i) node.x = Math.max(node.x, nodes[i - 1].x + 126);
-    });
-  }
-  visible = hierarchy.descendants();
-  const links = hierarchy.links();
-  const order = new Map(route?.branches.flatMap(branch => branch.map((person, i) => [person.id, i])) ?? []);
+  const { nodes, links } = layout();
+  visible = nodes;
+  const order = new Map(route?.branches.flatMap(branch => branch.map((person, i) => [edgeKey(branch[i - 1] ?? route.ancestor, person), i])) ?? []);
+  const linkStep = edge => order.get(edgeKey(edge.source.data, edge.target.data));
   const depth = route ? Math.max(...route.branches.map(branch => branch.length)) : 0;
-  routeNodes = route ? visible.filter(node => node.data === route.ancestor || selected.includes(node.data) || order.has(node.data.id)) : [];
+  const pathNodes = new Set(route && [route.ancestor, ...route.branches.flat()]);
+  routeNodes = route ? visible.filter(node => pathNodes.has(node.data)) : [];
   const step = depth ? Math.min(210, 1500 / depth) : 0;
   graph.append('g').selectAll('path').data(links).join('path')
-    .attr('class', edge => !animated && order.has(edge.target.data.id) ? 'edge active' : 'edge').attr('d', curve);
+    .attr('class', edge => !animated && linkStep(edge) !== undefined ? 'edge active' : 'edge').attr('d', curve);
   if (animated) {
     graph.append('g').style('--step', step + 'ms').selectAll('path')
-      .data(links.filter(edge => order.has(edge.target.data.id))).join('path')
+      .data(links.filter(edge => linkStep(edge) !== undefined)).join('path')
       .attr('class', 'trace').attr('d', curve).attr('pathLength', 1)
-      .style('--delay', edge => (480 + order.get(edge.target.data.id) * step) + 'ms');
+      .style('--delay', edge => (480 + linkStep(edge) * step) + 'ms');
   }
   const points = graph.append('g').selectAll('g').data(visible).join('g')
     .attr('class', 'person').attr('data-id', d => d.data.id)
@@ -153,9 +189,9 @@ function draw(route = null, animated = false) {
       .attr('x', -47).attr('y', -33).attr('width', 94).attr('height', 94);
   }
   points.append('circle').attr('class', 'node-dot')
-    .classed('closed', d => d.data.children.length > 0 && !expanded.has(d.data.id))
+    .classed('closed', d => !tree.kind && d.data.children.length > 0 && !expanded.has(d.data.id))
     .attr('r', 6).on('click', (event, d) => {
-      if (!d.data.children.length) return choose(d.data);
+      if (tree.kind || !d.data.children.length) return choose(d.data);
       if (expanded.has(d.data.id)) expanded.delete(d.data.id);
       else expanded.add(d.data.id);
       selected = [];
@@ -174,6 +210,19 @@ function draw(route = null, animated = false) {
   points.append('text').attr('class', 'node-row')
     .attr('y', d => 30 + (Math.ceil(Array.from(d.data.name).length / (/\p{Script=Han}/u.test(d.data.name) ? 7 : 14)) - 1) * 17)
     .attr('dy', '1em').text(d => d.data.row + 1);
+  if (demoDataset === null) {
+    const action = points.append('g').attr('class', 'node-action').attr('role', 'button').attr('tabindex', 0)
+      .attr('aria-label', node => t('nodeAction') + node.data.name).attr('transform', 'translate(38,0)')
+      .on('click', (event, node) => openRelations(node.data))
+      .on('keydown', (event, node) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openRelations(node.data);
+        }
+      });
+    action.append('rect').attr('x', -17).attr('y', -16).attr('width', 34).attr('height', 32).attr('rx', 8);
+    action.append('text').attr('dy', '.32em').text('±');
+  }
 }
 
 function fit(nodes, duration) {
@@ -198,19 +247,21 @@ function choose(person, withPerson = null) {
   $('profile').hidden = true;
   const previous = withPerson ?? selected.at(-1);
   selected = previous && previous !== person ? [previous, person] : [person];
-  for (const endpoint of selected) for (const ancestor of pathTo(endpoint).slice(0, -1)) expanded.add(ancestor.id);
+  if (!tree.kind) for (const endpoint of selected) {
+    for (let ancestor = endpoint.parent; ancestor; ancestor = ancestor.parent) expanded.add(ancestor.id);
+  }
   const route = kinship(...selected);
   const animated = Boolean(route && !reducedMotion.matches);
   draw(route, animated);
   const stamp = version;
-  const visiblePath = route ? routeNodes : visible.filter(node => node.data === person);
+  const visiblePath = route ? routeNodes : visible.filter(node => selected.includes(node.data));
   const pending = animated ? graph.selectAll('.blossom').nodes().map(flower => new Promise(resolve => {
     flower.addEventListener('animationend', resolve, { once: true });
     flower.addEventListener('animationcancel', resolve, { once: true });
   })) : [];
   const zoom = fit(visiblePath, reducedMotion.matches ? 0 : 480);
   if (zoom) pending.push(zoom.end());
-  status(route ? 'tracing' : 'next');
+  status(route ? 'tracing' : selected.length === 2 ? 'noAncestor' : 'next');
   const reveal = () => {
     if (stamp !== version) return;
     $('person-name').textContent = person.name;
@@ -236,8 +287,7 @@ function showResults() {
     button.type = 'button';
     button.textContent = person.name;
     const alt = document.createElement('small');
-    alt.textContent = [person.aliases[0], t('generation') + (person.row + 1),
-      person.parent && t('parentOf') + person.parent.name].filter(Boolean).join(' · ');
+    alt.textContent = [person.aliases[0], t('generation') + (person.row + 1), parentCaption(person)].filter(Boolean).join(' · ');
     button.append(alt);
     button.addEventListener('click', () => choose(person));
     results.append(button);
@@ -253,7 +303,7 @@ $('search-form').addEventListener('submit', event => {
   else if (matches?.length > 1) { showResults(); status('ambiguous'); }
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || event.isComposing || $('editor').open || !tree) return;
+  if (event.key !== 'Escape' || event.isComposing || $('editor').open || $('relations').open || !tree) return;
   $('results').hidden = true;
   $('profile').hidden = true;
   selected = [];
@@ -307,21 +357,34 @@ function download(target) {
 $('download').onclick = () => download(tree);
 $('download-draft').onclick = () => download(workingTree);
 
+function parentCaption(person) {
+  return person.parents.length ? t('parentOf') + person.parents.map(parent => parent.name).join(' / ') : '';
+}
+
+function updateStartChoice() {
+  const self = $('start-self').checked;
+  $('editor-hint').textContent = t(self ? 'selfHint' : 'rootHint');
+  $('name-label').textContent = t(self ? 'selfName' : 'earliest');
+}
+$('start-choice').onchange = updateStartChoice;
+
 function editorFields(id = '', parentId = null) {
   const draft = workingTree;
+  const relative = relatedEntry && draft.nodes.get(relatedEntry.anchorId);
+  $('start-choice').hidden = Boolean(draft);
   $('title-row').hidden = Boolean(draft);
-  $('member-row').hidden = !draft;
-  $('parent-row').hidden = !draft || Boolean(id);
-  $('view-tree').hidden = !draft;
-  $('cancel-editor').hidden = Boolean(draft);
-  $('download-draft').disabled = !draft;
-  $('editor-title').textContent = t(draft ? 'memberTitle' : 'editorTitle');
-  $('editor-hint').textContent = t(draft ? 'memberHint' : 'rootHint');
-  $('name-label').textContent = t(draft ? 'personName' : 'earliest');
+  $('member-row').hidden = !draft || Boolean(relative);
+  $('parent-row').hidden = !draft || Boolean(relative) || Boolean(id);
+  $('view-tree').hidden = !draft || Boolean(relative);
+  $('cancel-editor').hidden = Boolean(draft) && !relative;
+  $('download-draft').hidden = !draft || Boolean(relative);
+  $('editor-title').textContent = relative ? t(relatedEntry.direction === 'parent' ? 'addParentFor' : 'addChildFor') + relative.name : t(draft ? 'memberTitle' : 'editorTitle');
+  $('editor-hint').textContent = relative ? '' : t('memberHint');
+  $('name-label').textContent = t('personName');
+  if (!draft) updateStartChoice();
   $('save-person').textContent = t(draft ? (id ? 'editButton' : 'addButton') : 'rootButton');
   const options = [...(draft?.nodes.values() ?? [])].map(person =>
-    [person.id, person.name + ' · ' + t('generation') + (person.row + 1) +
-      (person.parent ? ' · ' + t('parentOf') + person.parent.name : '')]);
+    [person.id, [person.name, t('generation') + (person.row + 1), parentCaption(person)].filter(Boolean).join(' · ')]);
   $('member').replaceChildren(new Option(t('newPerson'), ''), ...options.map(([value, label]) => new Option(label, value)));
   $('member').value = id;
   $('parent').replaceChildren(...options.map(([value, label]) => new Option(label, value)));
@@ -332,14 +395,20 @@ function editorFields(id = '', parentId = null) {
   $('note').value = person?.note ?? '';
 }
 
-$('build').onclick = () => {
+function openEditor(entry = null) {
+  relatedEntry = entry;
   $('editor-status').textContent = '';
+  $('extra').open = false;
   editorFields();
   $('editor').showModal();
-  (workingTree ? $('parent') : $('member-name')).focus();
-};
+  (entry ? $('member-name') : workingTree ? $('parent') : $('start-choice').querySelector(':checked')).focus();
+}
+$('build').onclick = () => openEditor();
 $('member').onchange = () => editorFields($('member').value);
-$('cancel-editor').onclick = () => $('editor').close();
+$('cancel-editor').onclick = () => {
+  $('editor').close();
+  if (relatedEntry) openRelations(workingTree.nodes.get(relatedEntry.anchorId));
+};
 $('view-tree').onclick = () => {
   if (workingTree && tree !== workingTree) showTree(workingTree);
   $('editor').close();
@@ -351,15 +420,87 @@ $('editor-form').onsubmit = event => {
   const id = $('member').value, parentId = $('parent').value;
   const aliases = $('aliases').value.split(/[,，\n]/).map(value => value.trim()).filter(Boolean);
   const note = $('note').value.trim();
+  workingUnsaved = true;
+  if (relatedEntry) {
+    const { anchorId, direction } = relatedEntry;
+    showTree(addRelatedPerson(workingTree, anchorId, direction, { name, aliases, note }).tree);
+    status('entered', name);
+    $('editor').close();
+    openRelations(workingTree.nodes.get(anchorId));
+    return;
+  }
   if (!workingTree) {
-    showDataset({ title: $('family-title').value.trim() || t('unnamed'), root: { id: 'root', name, aliases, note } });
+    showDataset({ title: $('family-title').value.trim() || t('unnamed'), focusId: 'root', people: [{ id: 'root', name, aliases, note }] });
+    if ($('start-self').checked) {
+      $('editor').close();
+      status('nodeHint');
+      focusNodeAction('root');
+      return;
+    }
   } else {
     showTree(savePerson(workingTree, { id, parentId, name, aliases, note }).tree);
   }
-  workingUnsaved = true;
   $('editor-status').textContent = t(id ? 'edited' : 'entered') + name;
   editorFields('', parentId || null);
   $('member-name').focus();
+};
+
+function focusNodeAction(id) {
+  graph.selectAll('.node-action').filter(node => node.data.id === id).node()?.focus();
+}
+
+function populateRelations() {
+  const person = workingTree.nodes.get(relationId);
+  $('relations-title').textContent = t('relationTitle') + person.name;
+  const limit = person.parents.length >= 2;
+  $('add-parent').disabled = limit;
+  $('add-parent').textContent = t(limit ? 'parentLimit' : 'addParent');
+  $('relationships').hidden = false;
+  $('delete-confirmation').hidden = true;
+  for (const group of ['parents', 'children']) {
+    const list = $(group + '-list');
+    list.replaceChildren();
+    for (const relative of person[group]) {
+      const row = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = relative.name;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = t('deleteNode');
+      remove.setAttribute('aria-label', t('deleteNode') + ': ' + relative.name);
+      remove.onclick = () => {
+        deletionId = relative.id;
+        $('delete-question').textContent = t('deleteQuestion')(relative.name);
+        $('relationships').hidden = true;
+        $('delete-confirmation').hidden = false;
+        $('cancel-delete').focus();
+      };
+      row.append(name, remove);
+      list.append(row);
+    }
+  }
+}
+
+function openRelations(person) {
+  relationId = person.id;
+  populateRelations();
+  $('relations').showModal();
+}
+for (const direction of ['parent', 'child']) {
+  $('add-' + direction).onclick = () => {
+    $('relations').close();
+    openEditor({ anchorId: relationId, direction });
+  };
+}
+$('close-relations').onclick = () => { $('relations').close(); focusNodeAction(relationId); };
+$('cancel-delete').onclick = () => { populateRelations(); $('close-relations').focus(); };
+$('confirm-delete').onclick = () => {
+  const name = workingTree.nodes.get(deletionId).name;
+  showTree(removePerson(workingTree, deletionId));
+  workingUnsaved = true;
+  status('deleted', name);
+  populateRelations();
+  $('close-relations').focus();
 };
 
 $('open').onclick = () => $('json').click();

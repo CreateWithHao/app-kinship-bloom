@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { indexTree, kinship, makeSearch, exportTree, savePerson } from '../docs/model.mjs';
+import { indexTree, kinship, makeSearch, exportTree, savePerson, addRelatedPerson, removePerson } from '../docs/model.mjs';
 
 const sample = JSON.parse(readFileSync(new URL('../docs/examples/family.json', import.meta.url), 'utf8'));
 const english = JSON.parse(readFileSync(new URL('../docs/examples/family.en.json', import.meta.url), 'utf8'));
@@ -88,4 +88,57 @@ test('entry adds a person under the chosen parent and corrects a name without ch
   assert.equal(loaded.nodes.get('person-3').row, 4);
   assert.equal(loaded.flower, 'lotus');
   assert.throws(() => savePerson(loaded, { parentId: 'missing', name: 'Nobody' }), /parent/i);
+});
+
+test('a self-first tree can gain two parents, their ancestors and children, then round trip', () => {
+  let data = indexTree({ flower: 'lotus', focusId: 'me', people: [{ id: 'me', name: 'Me' }] });
+  const add = (anchor, direction, name) => {
+    const added = addRelatedPerson(data, anchor, direction, { name });
+    data = added.tree;
+    return added.person.id;
+  };
+  const first = add('me', 'parent', 'First parent');
+  const second = add('me', 'parent', 'Second parent');
+  const grand = add(second, 'parent', 'Grandparent');
+  const child = add('me', 'child', 'Child');
+  const loaded = indexTree(exportTree(data));
+  const at = id => loaded.nodes.get(id);
+  assert.equal(loaded.root.id, 'me');
+  assert.deepEqual(at('me').parents.map(person => person.id), [first, second]);
+  assert.equal(at(first).row, at(second).row);
+  assert.equal(at(grand).row + 1, at(second).row);
+  assert.deepEqual(ids(kinship(at(grand), at(child))), [[], [second, 'me', child]]);
+  assert.equal(kinship(at(first), at(second)), null);
+  assert.equal(loaded.flower, 'lotus');
+  assert.throws(() => addRelatedPerson(loaded, 'me', 'parent', { name: 'Third parent' }), /up to two/);
+});
+
+test('deleting a parent or child removes only that person and their links', () => {
+  const data = indexTree({ focusId: 'me', people: [
+    { id: 'grand', name: 'Grandparent' }, { id: 'father', name: 'Father', parents: ['grand'] },
+    { id: 'mother', name: 'Mother' }, { id: 'me', name: 'Me', parents: ['father', 'mother'] },
+    { id: 'child', name: 'Child', parents: ['me'] }, { id: 'grandchild', name: 'Grandchild', parents: ['child'] }
+  ] });
+  const next = indexTree(exportTree(removePerson(removePerson(data, 'father'), 'child')));
+  assert.deepEqual([...next.nodes.keys()], ['grand', 'mother', 'me', 'grandchild']);
+  assert.equal(next.nodes.get('me').parents[0].id, 'mother');
+  assert.equal(next.nodes.get('grandchild').parents.length, 0);
+  assert.equal(next.nodes.get('grand').children.length, 0);
+  assert.equal(data.nodes.size, 6);
+});
+
+test('direct node editing converts legacy data without losing people or their notes', () => {
+  const result = addRelatedPerson(tree, 'founder', 'parent', { name: 'Older ancestor' });
+  const loaded = indexTree(exportTree(result.tree));
+  assert.equal(loaded.nodes.size, tree.nodes.size + 1);
+  assert.equal(loaded.nodes.get('founder').parents[0].id, result.person.id);
+  assert.equal(loaded.nodes.get('demo-west').note, tree.nodes.get('demo-west').note);
+  assert.equal(kinship(loaded.nodes.get('demo-west'), loaded.nodes.get('demo-east')).ancestor.id, 'founder');
+});
+
+test('two-parent JSON rejects unknown parents and cycles', () => {
+  assert.throws(() => indexTree({ people: [{ id: 'a', name: 'A', parents: ['missing'] }] }), /distinct person/);
+  assert.throws(() => indexTree({ people: [
+    { id: 'a', name: 'A', parents: ['b'] }, { id: 'b', name: 'B', parents: ['a'] }
+  ] }), /cycle/);
 });

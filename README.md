@@ -20,8 +20,8 @@ Both families are fictional. **Wells** calls to mind a shared source of water. H
 
 ## Build your own tree
 
-1. At the top, click **＋ Create my family tree**. Enter the name of your earliest known ancestor; you don't need a JSON file or a tree name to start.
-2. Add each person under their **Parent in this tree**. Add aliases or notes if useful. Choose an existing person in the form to correct their details.
+1. At the top, click **＋ Create my family tree** and choose **Start with myself** or **Start with an ancestor**. Enter one name. No file or tree title is required.
+2. Use **±** beside any name in your tree to add a parent or child, or delete a listed relative. Each person can have up to two parents; repeat on either parent's node to add grandparents. Deleting a person requires confirmation and leaves everyone else in the tree. To edit a person's details, use **Continue editing my tree**.
 3. Click **View tree** and select two names. Search results show generation and parent to help tell people with the same name apart.
 4. Choose **Rapeseed** (the default), **Plum blossom**, or **Lotus**, then **Download JSON**. The file keeps both your tree and your flower choice.
 
@@ -29,23 +29,22 @@ Your draft stays in this tab. **Download it before leaving**, then **Open existi
 
 ### JSON format
 
-The [English sample](docs/examples/family.en.json) and the [Chinese sample](docs/examples/family.json) can also be edited by hand:
+New trees use a `people` array. Each person needs a unique `id` and a `name`, and can refer to up to two other IDs in `parents`. The optional `focusId` is the starting person:
 
 ```json
 {
   "title": "Example family",
   "flower": "rapeseed",
-  "root": {
-    "id": "root", "name": "Robin Wells",
-    "children": [
-      { "id": "a", "name": "Hope Wells", "aliases": ["Hope"] },
-      { "id": "b", "name": "Iris Wells", "note": "Fictional example." }
-    ]
-  }
+  "focusId": "me",
+  "people": [
+    { "id": "me", "name": "Hope Wells", "parents": ["robin", "ash"] },
+    { "id": "robin", "name": "Robin Wells" },
+    { "id": "ash", "name": "Ash Wells" }
+  ]
 }
 ```
 
-`id` and `name` are required. IDs are unique; `children`, `aliases`, and `note` are optional. Generations follow parent depth by default. Supply a zero-based integer `generation` to co-locate records of the same generation; it must not be lower than the parent's. The optional `flower` is `rapeseed`, `plum`, or `lotus`; older files default to rapeseed. This is a nested single-parent tree, not a full relationship graph or a GEDCOM importer.
+`aliases`, `note`, and a zero-based `generation` are optional on each person. `flower` may be `rapeseed`, `plum`, or `lotus`. Older `root`/`children` JSON files, including the [English sample](docs/examples/family.en.json) and the [Chinese sample](docs/examples/family.json), still open. Using **±** on a legacy tree upgrades its next download to the `people` format. This is not a GEDCOM importer.
 
 ## Deploy and contribute
 

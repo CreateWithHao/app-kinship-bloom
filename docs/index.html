@@ -17,8 +17,8 @@
   <main class="workspace" id="workspace">
     <section class="start" id="start" aria-labelledby="start-title">
       <div>
-        <h2 id="start-title" data-copy="start">Start with one ancestor</h2>
-        <p id="start-hint" data-copy="startHint">Enter the earliest ancestor you know, then add children one at a time. No JSON file needed.</p>
+        <h2 id="start-title" data-copy="start">Start with yourself or an ancestor</h2>
+        <p id="start-hint" data-copy="startHint">Enter one name, then add parents, grandparents or children. No JSON file needed.</p>
       </div>
       <div class="start-actions">
         <button class="primary" id="build" type="button" data-copy="build" disabled>＋ Create my family tree</button>
@@ -54,7 +54,7 @@
       <div class="context"><span id="tree-title"></span><p id="status" role="status" aria-live="polite"></p></div>
     </div>
     <section class="stage" aria-label="Family tree diagram" data-label="diagram">
-      <svg id="tree" aria-hidden="true"></svg>
+      <svg id="tree" role="group" aria-hidden="true"></svg>
       <div class="view-tools">
         <button id="smaller" type="button" data-label="zoomOut" aria-label="Zoom out">−</button>
         <button id="larger" type="button" data-label="zoomIn" aria-label="Zoom in">+</button>
@@ -83,7 +83,12 @@
   </section>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
-      <h2 id="editor-title" data-copy="editorTitle">Enter your family</h2>
+      <h2 id="editor-title">Create my family tree</h2>
+      <fieldset id="start-choice">
+        <legend data-copy="startChoice">Who would you like to start with?</legend>
+        <label><input type="radio" name="start-from" id="start-self" value="self" checked><span data-copy="fromSelf">Start with myself</span></label>
+        <label><input type="radio" name="start-from" id="start-ancestor" value="ancestor"><span data-copy="fromAncestor">Start with an ancestor</span></label>
+      </fieldset>
       <p id="editor-hint"></p>
       <label id="title-row"><span data-copy="familyTitle">Tree name (optional)</span><input id="family-title" maxlength="120"></label>
       <label id="member-row" hidden><span data-copy="member">Person to enter</span><select id="member"></select></label>
@@ -103,6 +108,30 @@
         <button id="view-tree" type="button" data-copy="viewTree">View tree</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="relations" aria-labelledby="relations-title">
+    <h2 id="relations-title"></h2>
+    <div id="relationships">
+      <section class="relation-group" aria-labelledby="parents-title">
+        <h3 id="parents-title" data-copy="parents">Parents</h3>
+        <button id="add-parent" type="button" data-copy="addParent">＋ Add a parent</button>
+        <ul id="parents-list"></ul>
+      </section>
+      <section class="relation-group" aria-labelledby="children-title">
+        <h3 id="children-title" data-copy="children">Children</h3>
+        <button id="add-child" type="button" data-copy="addChild">＋ Add a child</button>
+        <ul id="children-list"></ul>
+      </section>
+      <button id="close-relations" type="button" data-copy="done">Done</button>
+    </div>
+    <div id="delete-confirmation" hidden>
+      <p id="delete-question"></p>
+      <p data-copy="deleteWarning">Only this person and their connections will be removed. Everyone else will stay in the tree.</p>
+      <div class="editor-actions">
+        <button id="confirm-delete" class="danger" type="button" data-copy="confirmDelete">Delete this person</button>
+        <button id="cancel-delete" type="button" data-copy="cancel">Cancel</button>
+      </div>
+    </div>
   </dialog>
   <footer><span data-copy="privacy">Demo data is fictional · Imported files stay in this browser</span></footer>
   <script src="vendor/d3-7.9.2/dist/d3.min.js"></script>

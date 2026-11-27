@@ -20,8 +20,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ## 录入自己的家谱
 
-1. 点页面最上方的「＋ 新建我的家谱」，先填你知道的最早一位祖辈。不用准备 JSON，家谱名称也可以先不填。
-2. 添加人物时，先选「谱中的上一级」，再填姓名。可选填别名和备注，也可选已有的人修改资料。
+1. 点「＋ 新建我的家谱」，第一步可选「从自己开始」或「从祖辈开始」。填一个名字即可，不用准备 JSON 或填写家谱名称。
+2. 点人物节点旁的「±」，可添加或删除上一级（父母）或下一级（子女）。每人最多补录两位父母，再到父母节点往上补祖辈。删除前会二次确认，只删除指定人物及其连线，其他人物保留。「继续编辑我的家谱」可修改姓名、别名和备注。
 3. 点「查看家谱」，选两个人看亲缘连线。遇到同名，按搜索结果上的世代和上一级分辨。
 4. 在「花型」里选油菜花（默认）、梅花或莲花，再点「下载 JSON」。人物、关系和花型会一起保存。
 
@@ -29,7 +29,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ### 手写 JSON
 
-格式参见 [中文样例](docs/examples/family.json)或[英文样例](docs/examples/family.en.json)。每个人需要唯一的 `id` 和 `name`，可加 `children`、`aliases` 和 `note`。世代默认按嵌套深度排列，也可用非负整数 `generation` 指定，不能小于上一级。可选 `flower` 值为 `rapeseed`、`plum`、`lotus`；旧文件没有此字段时使用油菜花。首版支持单上一级树结构，不是全关系图，也不直接导入 GEDCOM。
+新建家谱用 `people` 数组，人物要有唯一的 `id` 和 `name`，用 `parents` 填最多两个上级人物的 ID；用可选的 `focusId` 标记起始人物。[新版示例](README.md#json-format)中也可选填 `aliases`、`note`、`generation` 和家谱的 `flower`。采用 `root`/`children` 的旧 JSON 仍能导入，如 [中文样例](docs/examples/family.json)和[英文样例](docs/examples/family.en.json)；用「±」修改关系后，下次下载会使用新版结构。不直接导入 GEDCOM。
 
 ## 部署与开发
 
