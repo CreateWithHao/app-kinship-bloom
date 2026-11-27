@@ -14,7 +14,7 @@ Open the [online demo](https://createwithhao.github.io/kinship-bloom/?lang=en), 
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-For local use, visit [localhost:8000](http://127.0.0.1:8000/?lang=en) instead of double-clicking `docs/index.html`. Click **Play demo**, or search for **Hope Wells** and then **Iris Wells**. Use the family selector to switch to **吴氏 · 中文**, where you can search for **吴嘉穗 / Wu Jiasui** and **吴悦棠 / Wu Yuetang**. Chinese names also support pinyin initials and aliases. Drag to pan or use the zoom buttons. No build step, account, API key, or server-side storage is needed.
+For local use, visit [localhost:8000](http://127.0.0.1:8000/?lang=en) instead of double-clicking `docs/index.html`. Click **Play demo** to watch the search box find and select **Hope Wells**, then **Iris Wells**. The animation starts only after the second result is selected. To try it yourself, search the same names. Use the family selector to switch to **吴氏 · 中文**, where you can search for **吴嘉穗 / Wu Jiasui** and **吴悦棠 / Wu Yuetang**. Chinese names also support pinyin initials and aliases. Drag to pan or use the zoom buttons. No build step, account, API key, or server-side storage is needed.
 
 Both families are fictional. **Wells** calls to mind a shared source of water. Hope and Iris suggest possibility and new growth. The Chinese sample includes a short note on the meaning of every name.
 
