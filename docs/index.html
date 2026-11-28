@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14171b">
-  <meta name="description" content="Trace the shortest path between two people in a family tree. Browser-only JSON, Chinese and pinyin search, and a small blooming animation.">
+  <meta name="description" content="Search any two people in a family tree and watch their shared path bloom from their nearest common ancestor. Private, browser-only JSON with Chinese &amp; pinyin search.">
   <title>Kinship Bloom · 亲缘开花</title>
   <link rel="icon" href="flower.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -72,7 +72,7 @@
   <section class="workspace" id="local-preview" hidden>
     <div class="start">
       <div>
-        <h2>直接打开 HTML 只能预览 · This is a local file preview</h2>
+        <h2>请通过网页或本地服务打开 · Open via web or local server</h2>
         <p>请打开线上页面开始录入。若要离线使用，请按 README 说明启动本地 HTTP 预览。</p>
         <p>Use the online app to enter your family, or follow the README to start a local HTTP server.</p>
       </div>
@@ -92,7 +92,7 @@
       </fieldset>
       <p id="editor-hint"></p>
       <label id="title-row"><span data-copy="familyTitle">Tree name (optional)</span><input id="family-title" maxlength="120"></label>
-      <label id="member-row" hidden><span data-copy="member">Person to enter</span><select id="member"></select></label>
+      <label id="member-row" hidden><span data-copy="member">Add or edit person</span><select id="member"></select></label>
       <label id="parent-row" hidden><span data-copy="parent">Parent in this tree</span><select id="parent"></select></label>
       <label id="parent-role-row" hidden>
         <span data-copy="parentRole">Relationship</span>
@@ -146,7 +146,7 @@
       </div>
     </div>
   </dialog>
-  <footer><span data-copy="privacy">Demo data is fictional · Imported files stay in this browser</span></footer>
+  <footer><span data-copy="privacy">Demo data is fictional · Your family data never leaves this browser</span></footer>
   <script src="vendor/d3-7.9.2/dist/d3.min.js"></script>
   <script src="vendor/pinyin-pro-3.29.5/dist/index.js"></script>
   <script>

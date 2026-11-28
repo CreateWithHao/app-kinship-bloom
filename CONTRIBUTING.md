@@ -1,5 +1,11 @@
 # Contributing
 
-Run `node --test` before proposing code changes. Test the demo and one JSON import in a browser. For layout changes, include a screenshot in the pull request using **only fictional data**.
+## Pull requests
 
-For bugs, start with a short reproduction using the bundled example or a small synthetic JSON file. Do not include private family data, passwords, tokens, or screenshots of real family records.
+- Run `node --test` (Node.js 22+) before proposing code changes.
+- Verify the demo and at least one JSON import in a browser.
+- For visual or layout changes, include a screenshot using **only fictional data**.
+
+## Reporting bugs
+
+Start with a short reproduction using a bundled example or a minimal synthetic JSON file. Please never include real family data, private names, tokens, or screenshots of real genealogy records.
