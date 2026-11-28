@@ -3,8 +3,9 @@
 **Two names. One shared path.**  
 Type any two people in your family tree—a green line wakes up at the ancestor they share, climbs both branches, and blooms behind their names.
 
-> *We all know the moment at a holiday table or family reunion: someone laughs and asks, "Wait—how are the two of us actually related?"*  
-> **Kinship Bloom** turns that question into a quiet moment of wonder. No accounts, no subscriptions, no uploading your family's names to someone else's cloud. Just a single open-source web page and a plain file that belongs to your family forever.
+> Families today are smaller and more scattered across cities, countries, and time zones than ever before.  
+> Yet something quiet endures: parents and grandparents carry three or four generations of names in their memory, hoping their children won't let those names fade once they're gone. And sooner or later, even the most forward-looking among us pauses to ask: *Who walked before me? How do the people I love trace back to the same root?*  
+> **Kinship Bloom** is a quiet place to keep those names alive—open-source, private, and saved as a single file your family owns forever.
 
 [**▶ Play the Live Demo**](https://createwithhao.github.io/kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/kinship-bloom/?lang=en&start=1) · [简体中文](README.zh-CN.md)
 
@@ -12,14 +13,14 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 
 ---
 
-## Why people love keeping their tree here
+## Why keep your family's names here
 
-- **A moment of wonder, not a cold chart** — Watching two branches light up from a shared root reminds a room full of relatives that they grew from the same tree.
-- **Yours forever, never in the cloud** — Everything runs 100% inside your browser, with bundled dependencies and zero third-party network calls. Your family's names are never uploaded, tracked, or locked behind a subscription.
-- **Start with yourself in 30 seconds** — You don't need to know five generations back to begin. Type your own name (or your earliest known ancestor), tap **±** beside any name to add parents or children, and let the tree grow over time.
-- **Three flowers with quiet meaning** — Choose golden **Rapeseed** (spring fields, the default), **Plum blossom** (resilience through winter), or **Lotus** (grace from deep roots). Your flower choice is saved right inside your tree file.
-- **Built for multilingual & global families** — Works smoothly across English, nicknames, and even Chinese characters or pinyin initials, showing generation and parent so relatives with the same name never get mixed up.
-- **Gentle by design** — Respects `prefers-reduced-motion` and holds the profile card back until the flowers finish blooming.
+- **Keep memories before they fade** — Sit down with a parent or grandparent for twenty minutes and record the names, nicknames, and a few lines about the people they still remember clearly.
+- **A sense of belonging for the next generation** — Watching two branches light up from a shared ancestor turns a quiet list of names into a living thread of continuity—especially for children growing up far from where their family began.
+- **Built to outlast any app or subscription** — Everything runs 100% inside your browser, with bundled dependencies and zero third-party network calls. No accounts, no paywalls, no cloud uploads: your tree saves as a plain JSON file you can keep on a drive, pass to your kids, and still open decades from now.
+- **Start with yourself in 30 seconds** — You don't need an archive to begin. Enter your own name (or an elder's), tap **±** beside any node to add a parent or child, and let the tree grow one conversation at a time.
+- **Three flowers with quiet meaning** — Choose golden **Rapeseed** (spring fields, the default), **Plum blossom** (resilience through winter), or **Lotus** (grace from deep roots). Your flower choice stays inside your file.
+- **Thoughtful details** — Supports English, nicknames, and multilingual/pinyin search (with generation and parent shown to tell same-name relatives apart), respects `prefers-reduced-motion`, and holds a person's story card back until the flowers finish blooming.
 
 ---
 
@@ -28,30 +29,30 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 Open the [live demo](https://createwithhao.github.io/kinship-bloom/?lang=en) right in your browser:
 
 1. Click **Play demo** to watch the search bar find **Hope Wells**, then **Iris Wells**—the path lights up from **Robin Wells** the moment the second name is confirmed.
-2. Try searching any two names in the Wells family yourself to see where their branches meet.
+2. Search any two names in the Wells family yourself to see where their branches meet.
 3. Drag to pan, zoom in to explore, or click any name on the canvas to read their note without interrupting your comparison.
 
-> *The Wells family is fictional—**Wells** calls to mind a shared spring of water, while **Hope** and **Iris** speak to possibility and new growth. Each person in the sample carries a short note on the meaning behind their name.*
+> *The Wells family is fictional—**Wells** calls to mind a shared spring of water, while **Hope** and **Iris** speak to possibility and new growth. Every person in the sample carries a short note on the meaning behind their name.*
 
 ---
 
-## Bring it to your next family gathering
+## Spend twenty minutes with a parent—and start your tree
 
 1. Open [**＋ Create my family tree**](https://createwithhao.github.io/kinship-bloom/?lang=en&start=1) and choose **Start with myself** or **Start with an ancestor**. One name is all it takes—no JSON file or tree title needed.
-2. Tap **±** beside any person to add children or one parent with the same surname (**Father** or **Mother**). Once a parent is recorded, another cannot be added. Need to fix a mistake? Use **Delete this node** (with confirmation) to remove only that person and their links while keeping everyone else intact, or click **Continue editing my tree** to update names, nicknames, and stories.
+2. Tap **±** beside any person to add children or one parent with the same surname (**Father** or **Mother**). Once a parent is recorded, another cannot be added. Need to fix a mistake? Use **Delete this node** (with confirmation) to remove only that person and their links while keeping everyone else intact, or click **Continue editing my tree** to add nicknames and short life notes.
 3. Click **View tree**, then search and confirm any two people in turn to watch their branches bloom.
-4. Pick your flower (**Rapeseed**, **Plum blossom**, or **Lotus**) and click **Download JSON**. Pass that single file around your family chat—or open it on a tablet at Thanksgiving, a wedding, or a reunion and let everyone type their own name.
+4. Pick your flower (**Rapeseed**, **Plum blossom**, or **Lotus**) and click **Download JSON**. Keep that file safely—and pass a copy to your siblings or children whenever new memories or new lives join the tree.
 
 > [!IMPORTANT]
-> **Your draft lives only in this browser tab.** Click **Download JSON** before closing the page, and use **Open existing JSON** next time to pick up where you left off. Exploring a sample tree will never overwrite your draft—click **Continue editing my tree** to jump back in. If you self-host your tree on a public GitHub Pages site, remember that public files can be downloaded, so only publish data your family is happy to share.
+> **Your draft lives only in this browser tab.** Click **Download JSON** before closing the page, and use **Open existing JSON** next time to pick up where you left off. Exploring a sample tree will never overwrite your draft—click **Continue editing my tree** to jump back in. If you self-host your tree on a public GitHub Pages site, remember that public files can be downloaded, so only publish data your family is comfortable sharing.
 
 ---
 
-## If this made someone at your table smile…
+## If there are names you don't want forgotten…
 
-- **Give the repo a ⭐ Star** — it keeps Kinship Bloom bookmarked for your next family reunion and helps more families discover a free, private home for their stories.
-- **Share it with a cousin or parent** — send them the [live demo link](https://createwithhao.github.io/kinship-bloom/?lang=en) or your exported JSON file so they can add the names and memories only they remember.
-- **Fork & make it yours** — add your family's favorite flower, customize the palette, or host a private branch for your relatives.
+- **Give the repo a ⭐ Star** — bookmark it for the next quiet afternoon you spend with your parents or grandparents, and help more families discover a free, private home for their roots.
+- **Send it to the memory-keeper in your family** — share the [live app](https://createwithhao.github.io/kinship-bloom/?lang=en) or your exported JSON file with a parent or sibling so they can add the names and stories only they remember.
+- **Fork & make it yours** — swap in your family's favorite flower, customize the palette, or keep a private memorial page for the people you love.
 
 ---
 
