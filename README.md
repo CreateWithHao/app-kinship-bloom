@@ -7,7 +7,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 > Yet something quiet endures: parents and grandparents carry three or four generations of names in their memory, hoping their children won't let those names fade once they're gone. And sooner or later, even the most forward-looking among us pauses to ask: *Who walked before me? How do the people I love trace back to the same root?*  
 > **Kinship Bloom** is a quiet place to keep those names alive—open-source, private, and saved as a single file your family owns forever.
 
-[**▶ Play the Live Demo**](https://createwithhao.github.io/kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/kinship-bloom/?lang=en&start=1) · [简体中文](README.zh-CN.md)
+[**▶ Play the Live Demo**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) · [简体中文](README.zh-CN.md)
 
 ![In the fictional Wells family, green paths start at Robin Wells, then yellow flowers bloom behind Hope Wells and Iris Wells.](assets/demo.gif)
 
@@ -26,7 +26,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 
 ## Try it in 10 seconds
 
-Open the [live demo](https://createwithhao.github.io/kinship-bloom/?lang=en) right in your browser:
+Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/?lang=en) right in your browser:
 
 1. Click **Play demo** to watch the search bar find **Hope Wells**, then **Iris Wells**—the path lights up from **Robin Wells** the moment the second name is confirmed.
 2. Search any two names in the Wells family yourself to see where their branches meet.
@@ -38,7 +38,7 @@ Open the [live demo](https://createwithhao.github.io/kinship-bloom/?lang=en) rig
 
 ## Spend twenty minutes with a parent—and start your tree
 
-1. Open [**＋ Create my family tree**](https://createwithhao.github.io/kinship-bloom/?lang=en&start=1) and choose **Start with myself** or **Start with an ancestor**. One name is all it takes—no JSON file or tree title needed.
+1. Open [**＋ Create my family tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) and choose **Start with myself** or **Start with an ancestor**. One name is all it takes—no JSON file or tree title needed.
 2. Tap **±** beside any person to add children or one parent with the same surname (**Father** or **Mother**). Once a parent is recorded, another cannot be added. Need to fix a mistake? Use **Delete this node** (with confirmation) to remove only that person and their links while keeping everyone else intact, or click **Continue editing my tree** to add nicknames and short life notes.
 3. Click **View tree**, then search and confirm any two people in turn to watch their branches bloom.
 4. Pick your flower (**Rapeseed**, **Plum blossom**, or **Lotus**) and click **Download JSON**. Keep that file safely—and pass a copy to your siblings or children whenever new memories or new lives join the tree.
@@ -51,7 +51,7 @@ Open the [live demo](https://createwithhao.github.io/kinship-bloom/?lang=en) rig
 ## If there are names you don't want forgotten…
 
 - **Give the repo a ⭐ Star** — bookmark it for the next quiet afternoon you spend with your parents or grandparents, and help more families discover a free, private home for their roots.
-- **Send it to the memory-keeper in your family** — share the [live app](https://createwithhao.github.io/kinship-bloom/?lang=en) or your exported JSON file with a parent or sibling so they can add the names and stories only they remember.
+- **Send it to the memory-keeper in your family** — share the [live app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) or your exported JSON file with a parent or sibling so they can add the names and stories only they remember.
 - **Fork & make it yours** — swap in your family's favorite flower, customize the palette, or keep a private memorial page for the people you love.
 
 ---
