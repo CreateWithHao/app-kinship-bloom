@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14171b">
-  <meta name="description" content="Keep your family's names from fading. Search any two people in a family tree and watch their shared branch light up and bloom—private, free, and 100% in your browser.">
+  <meta name="description" content="Start a family tree or import a CSV spreadsheet. Search for two relatives and watch their shared branches light up and bloom. Your file stays in your browser.">
   <title>Kinship Bloom · 亲缘开花</title>
   <link rel="icon" href="flower.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -18,12 +18,16 @@
     <section class="start" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title" data-copy="start">Start your family tree</h2>
-        <p id="start-hint" data-copy="startHint">Begin with yourself or an elder, and keep your family’s names and stories in one local file. No account needed.</p>
+        <p id="start-hint" data-copy="startHint">Start with one name, or fill in the CSV template and open it here to draw your family tree.</p>
       </div>
       <div class="start-actions">
         <button class="primary" id="build" type="button" data-copy="build" disabled>＋ Create my family tree</button>
-        <button type="button" id="open" data-copy="open" disabled>Open existing JSON</button>
-        <input type="file" accept=".json,application/json" id="json" hidden>
+        <button type="button" id="open" data-copy="open" disabled>Open CSV / JSON</button>
+        <input type="file" accept=".csv,text/csv,.json,application/json" id="json" hidden>
+      </div>
+      <div class="import-guide">
+        <a id="csv-template" href="examples/family-template.en.csv" download data-copy="template">Download CSV template</a>
+        <p data-copy="csvHelp">One person per row. Use Excel, WPS or Numbers, then save as CSV UTF-8. Your file stays in this browser.</p>
       </div>
     </section>
     <div class="data-tools">

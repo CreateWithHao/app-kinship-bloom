@@ -27,6 +27,8 @@ button:disabled, select:disabled { cursor: default; opacity: .45; }
 .start h2 { margin: 0; font-size: clamp(19px, 3vw, 24px); }
 .start p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .start-actions, .demo-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+.import-guide { flex-basis: 100%; border-top: 1px solid var(--border); padding-top: 9px; }
+.import-guide a { color: var(--gold); font-size: 14px; }
 #build, .start-link { min-height: 44px; }
 .start-link { display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); }
 .start-link.primary { color: #1e1a13; }

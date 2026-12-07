@@ -7,7 +7,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 > Yet something quiet endures: parents and grandparents carry three or four generations of names in their memory, hoping their children won't let those names fade once they're gone. And sooner or later, even the most forward-looking among us pauses to ask: *Who walked before me? How do the people I love trace back to the same root?*  
 > **Kinship Bloom** is a quiet place to keep those names alive—open-source, private, and saved as a single file your family owns forever.
 
-[**▶ Play the Live Demo**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) · [简体中文](README.zh-CN.md)
+[**▶ Play the Live Demo**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) · [Import a spreadsheet](#start-with-a-spreadsheet) · [简体中文](README.zh-CN.md)
 
 ![In the fictional Wells family, green paths start at Robin Wells, then yellow flowers bloom behind Hope Wells and Iris Wells.](assets/demo.gif)
 
@@ -44,7 +44,19 @@ Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/?lang=en)
 4. Pick your flower (**Rapeseed**, **Plum blossom**, or **Lotus**) and click **Download JSON**. Keep that file safely—and pass a copy to your siblings or children whenever new memories or new lives join the tree.
 
 > [!IMPORTANT]
-> **Your draft lives only in this browser tab.** Click **Download JSON** before closing the page, and use **Open existing JSON** next time to pick up where you left off. Exploring a sample tree will never overwrite your draft—click **Continue editing my tree** to jump back in. If you self-host your tree on a public GitHub Pages site, remember that public files can be downloaded, so only publish data your family is comfortable sharing.
+> **Your draft lives only in this browser tab.** Click **Download JSON** before closing, then reopen it with **Open CSV / JSON**. Exploring a sample tree does not overwrite your draft. Files are read in the browser; if you host a tree publicly, publish only data your family is comfortable sharing.
+
+## Start with a spreadsheet
+
+Download the [English CSV template](https://createwithhao.github.io/app-kinship-bloom/examples/family-template.en.csv). Open it in Excel, WPS, or Numbers, remove the fictional example rows, and keep the header row. Save as **CSV UTF-8**, then click **Open CSV / JSON** in the [app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) to draw the tree. The file stays in your browser.
+
+| Column | What to enter |
+| --- | --- |
+| `id`, `name` | Required. One person per row with a unique ID such as `P1`, using letters, digits, underscores or dashes. People may share a name, but not an ID. |
+| `parent_id` | One parent's ID from the same sheet. Leave it blank if no parent is recorded. Siblings may use the same parent ID. |
+| `parent_role`, `aliases`, `notes` | Optional. With a parent ID, enter `father` or `mother`. Separate aliases with commas; use notes for stories or sources. |
+
+For example, if a parent has ID `P1`, put `P1` in each child's `parent_id`. Row order does not matter. Bad IDs, duplicates or circular parent links are reported by line without replacing the current tree. Use **Download JSON** to keep any edits or flower choices made in the app; it does not rewrite your CSV.
 
 ---
 

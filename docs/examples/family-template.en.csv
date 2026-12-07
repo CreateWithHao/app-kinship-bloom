@@ -1,0 +1,4 @@
+﻿id,name,parent_id,parent_role,aliases,notes
+P1,Robin Wells,,,,Fictional example. No parent recorded.
+P2,Grace Wells,P1,,,Shares a parent ID with the next row.
+P3,Rowan Wells,P1,,,"Search for Grace Wells, then Rowan Wells."

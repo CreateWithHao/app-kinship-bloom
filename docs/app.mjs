@@ -1,4 +1,5 @@
 import { indexTree, kinship, makeSearch, flowers, exportTree, savePerson, addRelatedPerson, removePerson } from './model.mjs';
+import { importCsv, describeCsvError } from './csv.mjs';
 
 const $ = id => document.getElementById(id);
 const { d3, pinyinPro } = window;
@@ -10,15 +11,17 @@ screen.call(camera).on('dblclick.zoom', null);
 
 const copy = {
   en: {
-    tagline: 'Two names. One shared path.', open: 'Open existing JSON', demo: 'Play demo', search: 'Search a name or pinyin', find: 'Find',
+    tagline: 'Two names. One shared path.', open: 'Open CSV / JSON', demo: 'Play demo', search: 'Search a name or pinyin', find: 'Find',
+    template: 'Download CSV template', csvHelp: 'One person per row. Use Excel, WPS or Numbers, then save as CSV UTF-8. Your file stays in this browser.',
+    badCsv: 'Could not import CSV.', csvLoaded: 'CSV imported. People: ', needCsv: 'Save the spreadsheet as CSV UTF-8 and open that file.',
     placeholder: 'e.g. Iris Wells', example: 'Demo family', fit: 'Fit', zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close details', diagram: 'Family tree diagram',
     privacy: 'Sample data is fictional · Your family tree stays 100% in this browser', choose: 'Search two names in turn to watch their shared path bloom.',
     next: 'First name set—now search a second person to connect.', tracing: 'Tracing the shared path…', connected: 'Shared ancestor: ', missing: 'No matching name.',
     demoFirst: '1/3 · Search and select: ', demoSecond: '2/3 · Search and select: ',
     demoSelected: 'Selected the first result: ', demoLink: '3/3 · Two results selected. Connecting: ',
     noNote: 'No notes for this person.', generation: 'Generation ', badFile: 'Could not read this family-tree JSON.', loading: 'Loading the sample…',
-    loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a JSON file.',
-    start: 'Start your family tree', startHint: 'Begin with yourself or an elder, and keep your family’s names and stories in one local file. No account needed.',
+    loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a CSV or JSON file.',
+    start: 'Start your family tree', startHint: 'Start with one name, or fill in the CSV template and open it here to draw your family tree.',
     resume: 'Keep building your family tree', resumeHint: 'Use ± beside a name to manage that person and their relatives. Download JSON to keep your changes.',
     build: '＋ Create my family tree', continue: 'Continue editing my tree', flower: 'Flower', download: 'Download JSON',
     rapeseed: 'Rapeseed (default)', plum: 'Plum blossom', lotus: 'Lotus', viewTree: 'View tree', cancel: 'Cancel',
@@ -43,15 +46,17 @@ const copy = {
     confirmDelete: 'Delete this person', deleted: 'Deleted: ', nodeHint: 'Use the ± button by this person’s name to add relatives.'
   },
   zh: {
-    tagline: '两个名字，一条亲缘线。', open: '打开已有 JSON', demo: '播放演示', search: '搜索姓名或拼音', find: '查找',
+    tagline: '两个名字，一条亲缘线。', open: '导入 CSV / JSON', demo: '播放演示', search: '搜索姓名或拼音', find: '查找',
+    template: '下载 CSV 模板', csvHelp: '每人一行。用 Excel、WPS 或 Numbers 填好，另存为 CSV UTF-8 后导入。文件只在本机浏览器读取。',
+    badCsv: 'CSV 导入失败。', csvLoaded: '已导入 CSV，人物数：', needCsv: '请将电子表格另存为 CSV UTF-8，再选中导出的文件。',
     placeholder: '例如：吴悦棠 / wu yuetang', example: '选择演示家谱', fit: '适应画面', zoomIn: '放大', zoomOut: '缩小', close: '关闭详情', diagram: '家谱树图',
     privacy: '样例人物均为虚构 · 你的家谱只留存在本机浏览器，永不上传', choose: '依次搜出两位家人的名字并选中，看枝脉从共同先人处一路开花。',
     next: '已选定第一位，再搜第二位家人看看你们怎么相连。', tracing: '正在点亮亲缘连线…', connected: '共同祖先：', missing: '未找到匹配姓名。',
     demoFirst: '1/3 · 搜索并选中：', demoSecond: '2/3 · 搜索并选中：',
     demoSelected: '已选中第一条搜索结果：', demoLink: '3/3 · 两条搜索结果已选中，自动连线：',
     noNote: '暂无备注。', generation: '世代：', badFile: '无法读取该家谱 JSON。', loading: '正在加载演示…',
-    loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 JSON 文件。',
-    start: '从写下第一个名字开始', startHint: '可以从自己或长辈写起，顺着枝脉记下家人的名字与故事。不用注册，数据只留在本地。',
+    loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 CSV / JSON 文件。',
+    start: '从写下第一个名字开始', startHint: '可以从自己或长辈写起，也可以先填好 CSV 表格，一次导入生成家谱。',
     resume: '继续完善自己的家谱', resumeHint: '点人物节点旁的「±」，可管理该节点和亲属。下载 JSON 保存修改。',
     build: '＋ 新建我的家谱', continue: '继续编辑我的家谱', flower: '花型', download: '下载 JSON',
     rapeseed: '油菜花（默认）', plum: '梅花', lotus: '莲花', viewTree: '查看家谱', cancel: '取消',
@@ -106,6 +111,7 @@ function translate() {
   document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = t(el.dataset.copy); });
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   $('search').placeholder = t('placeholder');
+  $('csv-template').href = `examples/family-template.${lang}.csv`;
   $('language').textContent = lang === 'zh' ? 'English' : '简体中文';
   $('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换至简体中文');
   updateStart();
@@ -636,13 +642,22 @@ $('open').onclick = () => $('json').click();
 $('json').onchange = async () => {
   const file = $('json').files[0];
   if (!file) return;
+  const isCsv = /\.csv$/i.test(file.name);
   try {
-    const incoming = indexTree(JSON.parse(await file.text()));
+    if (/\.xlsx?$/i.test(file.name)) { status('needCsv'); return; }
+    const payload = isCsv
+      ? importCsv(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()), file.name.replace(/\.csv$/i, ''))
+      : JSON.parse(await file.text());
+    const incoming = indexTree(payload);
     if (workingUnsaved && !window.confirm(t('replaceDraft'))) return;
     showTree(incoming);
     workingUnsaved = false;
+    if (isCsv) status('csvLoaded', String(incoming.nodes.size));
   }
-  catch (error) { status('badFile', ' ' + error.message); }
+  catch (error) {
+    if (isCsv) status('badCsv', ' ' + describeCsvError(error, lang));
+    else status('badFile', ' ' + error.message);
+  }
   finally { $('json').value = ''; }
 };
 $('fit').onclick = () => fit(routeNodes.length ? routeNodes : visible, reducedMotion.matches ? 0 : 240);
