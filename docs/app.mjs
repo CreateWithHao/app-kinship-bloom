@@ -12,7 +12,7 @@ screen.call(camera).on('dblclick.zoom', null);
 const copy = {
   en: {
     tagline: 'Two names. One shared path.', open: 'Open CSV / JSON', demo: 'Play demo', search: 'Search a name or pinyin', find: 'Find',
-    template: 'Download CSV template', csvHelp: 'One person per row. Use Excel, WPS or Numbers, then save as CSV UTF-8. Your file stays in this browser.',
+    template: 'Download CSV template', csvHelp: 'One person per row in Excel, Google Sheets, or Numbers—link parents by ID (e.g. P1), save as CSV UTF-8, and import locally.',
     badCsv: 'Could not import CSV.', csvLoaded: 'CSV imported. People: ', needCsv: 'Save the spreadsheet as CSV UTF-8 and open that file.',
     placeholder: 'e.g. Iris Wells', example: 'Demo family', fit: 'Fit', zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close details', diagram: 'Family tree diagram',
     privacy: 'Sample data is fictional · Your family tree stays 100% in this browser', choose: 'Search two names in turn to watch their shared path bloom.',
@@ -21,7 +21,7 @@ const copy = {
     demoSelected: 'Selected the first result: ', demoLink: '3/3 · Two results selected. Connecting: ',
     noNote: 'No notes for this person.', generation: 'Generation ', badFile: 'Could not read this family-tree JSON.', loading: 'Loading the sample…',
     loadFailed: 'Could not load the demo. Serve this folder over HTTP or open a CSV or JSON file.',
-    start: 'Start your family tree', startHint: 'Start with one name, or fill in the CSV template and open it here to draw your family tree.',
+    start: 'Start your family tree', startHint: 'Begin with yourself or an elder, or import a CSV spreadsheet to grow your family tree in one step.',
     resume: 'Keep building your family tree', resumeHint: 'Use ± beside a name to manage that person and their relatives. Download JSON to keep your changes.',
     build: '＋ Create my family tree', continue: 'Continue editing my tree', flower: 'Flower', download: 'Download JSON',
     rapeseed: 'Rapeseed (default)', plum: 'Plum blossom', lotus: 'Lotus', viewTree: 'View tree', cancel: 'Cancel',
@@ -47,7 +47,7 @@ const copy = {
   },
   zh: {
     tagline: '两个名字，一条亲缘线。', open: '导入 CSV / JSON', demo: '播放演示', search: '搜索姓名或拼音', find: '查找',
-    template: '下载 CSV 模板', csvHelp: '每人一行。用 Excel、WPS 或 Numbers 填好，另存为 CSV UTF-8 后导入。文件只在本机浏览器读取。',
+    template: '下载 CSV 模板', csvHelp: '每人一行，用 Excel、WPS 或 Numbers 填好（上级填编号如 P1，不填姓名），另存为 CSV UTF-8 后导入，文件只留在本机浏览器。',
     badCsv: 'CSV 导入失败。', csvLoaded: '已导入 CSV，人物数：', needCsv: '请将电子表格另存为 CSV UTF-8，再选中导出的文件。',
     placeholder: '例如：吴悦棠 / wu yuetang', example: '选择演示家谱', fit: '适应画面', zoomIn: '放大', zoomOut: '缩小', close: '关闭详情', diagram: '家谱树图',
     privacy: '样例人物均为虚构 · 你的家谱只留存在本机浏览器，永不上传', choose: '依次搜出两位家人的名字并选中，看枝脉从共同先人处一路开花。',
@@ -56,7 +56,7 @@ const copy = {
     demoSelected: '已选中第一条搜索结果：', demoLink: '3/3 · 两条搜索结果已选中，自动连线：',
     noNote: '暂无备注。', generation: '世代：', badFile: '无法读取该家谱 JSON。', loading: '正在加载演示…',
     loadFailed: '无法加载演示。请用本地 HTTP 服务打开，或导入 CSV / JSON 文件。',
-    start: '从写下第一个名字开始', startHint: '可以从自己或长辈写起，也可以先填好 CSV 表格，一次导入生成家谱。',
+    start: '从写下第一个名字开始', startHint: '可以从自己或长辈写起，也可以先填好表格一次导入，把家人的名字与故事留在本地。',
     resume: '继续完善自己的家谱', resumeHint: '点人物节点旁的「±」，可管理该节点和亲属。下载 JSON 保存修改。',
     build: '＋ 新建我的家谱', continue: '继续编辑我的家谱', flower: '花型', download: '下载 JSON',
     rapeseed: '油菜花（默认）', plum: '梅花', lotus: '莲花', viewTree: '查看家谱', cancel: '取消',

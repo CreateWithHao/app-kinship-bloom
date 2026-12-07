@@ -18,7 +18,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 - **Keep memories before they fade** — Sit down with a parent or grandparent for twenty minutes and record the names, nicknames, and a few lines about the people they still remember clearly.
 - **A sense of belonging for the next generation** — Watching two branches light up from a shared ancestor turns a quiet list of names into a living thread of continuity—especially for children growing up far from where their family began.
 - **Built to outlast any app or subscription** — Everything runs 100% inside your browser, with bundled dependencies and zero third-party network calls. No accounts, no paywalls, no cloud uploads: your tree saves as a plain JSON file you can keep on a drive, pass to your kids, and still open decades from now.
-- **Start with yourself in 30 seconds** — You don't need an archive to begin. Enter your own name (or an elder's), tap **±** beside any node to add a parent or child, and let the tree grow one conversation at a time.
+- **Start with yourself—or import a spreadsheet** — Begin with your own name (or an elder's) and tap **±** to add relatives one conversation at a time, or fill out the CSV template in Excel, Google Sheets, or Apple Numbers to draw a large tree in seconds.
 - **Three flowers with quiet meaning** — Choose golden **Rapeseed** (spring fields, the default), **Plum blossom** (resilience through winter), or **Lotus** (grace from deep roots). Your flower choice stays inside your file.
 - **Thoughtful details** — Supports English, nicknames, and multilingual/pinyin search (with generation and parent shown to tell same-name relatives apart), respects `prefers-reduced-motion`, and holds a person's story card back until the flowers finish blooming.
 
@@ -48,15 +48,19 @@ Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/?lang=en)
 
 ## Start with a spreadsheet
 
-Download the [English CSV template](https://createwithhao.github.io/app-kinship-bloom/examples/family-template.en.csv). Open it in Excel, WPS, or Numbers, remove the fictional example rows, and keep the header row. Save as **CSV UTF-8**, then click **Open CSV / JSON** in the [app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) to draw the tree. The file stays in your browser.
+Already have dozens of relatives written down? Skip entering them one by one:
+
+1. Download the [English CSV template](https://createwithhao.github.io/app-kinship-bloom/examples/family-template.en.csv) and open it in **Excel, Google Sheets, or Apple Numbers**.
+2. Keep the header row, replace the fictional example rows with one person per row, and link parents by **ID rather than name**—for example, if a parent's ID is `P1`, enter `P1` in each child's `parent_id` so relatives who share a name never get mixed up.
+3. Save as **CSV UTF-8**, then click **Open CSV / JSON** in the [app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) to grow your tree in one step. Your file stays 100% in your browser.
 
 | Column | What to enter |
 | --- | --- |
-| `id`, `name` | Required. One person per row with a unique ID such as `P1`, using letters, digits, underscores or dashes. People may share a name, but not an ID. |
-| `parent_id` | One parent's ID from the same sheet. Leave it blank if no parent is recorded. Siblings may use the same parent ID. |
-| `parent_role`, `aliases`, `notes` | Optional. With a parent ID, enter `father` or `mother`. Separate aliases with commas; use notes for stories or sources. |
+| `id`, `name` | Required. One person per row with a unique ID such as `P1` (letters, digits, underscores, or dashes). Relatives may share a name, never an ID. |
+| `parent_id` | One parent's ID from the same sheet (never their name). Leave blank if no parent is recorded; siblings share the same `parent_id`. |
+| `parent_role`, `aliases`, `notes` | Optional. When `parent_id` is set, enter `father` or `mother`. Separate aliases with commas; use `notes` for stories or sources. |
 
-For example, if a parent has ID `P1`, put `P1` in each child's `parent_id`. Row order does not matter. Bad IDs, duplicates or circular parent links are reported by line without replacing the current tree. Use **Download JSON** to keep any edits or flower choices made in the app; it does not rewrite your CSV.
+Row order does not matter. Missing parent IDs, duplicates, or circular links are reported by line number without overwriting your current tree. Use **Download JSON** to keep any edits or flower choices made in the app (it never modifies your original CSV).
 
 ---
 
