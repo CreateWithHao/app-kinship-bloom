@@ -112,6 +112,7 @@ function translate() {
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   $('search').placeholder = t('placeholder');
   $('csv-template').href = `examples/family-template.${lang}.csv`;
+  $('csv-template').hidden = false;
   $('language').textContent = lang === 'zh' ? 'English' : '简体中文';
   $('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换至简体中文');
   updateStart();
