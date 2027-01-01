@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ef">
+  <meta name="description" content="亲缘开花 · Explore family connections and preserve stories privately on your device.">
+  <title>亲缘开花 · Kinship Bloom</title>
+  <link rel="icon" href="flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h5l2 3h8a2 2 0 0 1 2 2v1M3 19l2.6-8H23l-2.5 8a1 1 0 0 1-1 1H4z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.3 8.3 0 1 1 .2 5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z" fill="currentColor"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="flower.svg" width="44" height="44" alt=""><div><h1 data-copy="brand"></h1><div data-copy="subbrand"></div></div></div>
+    <nav>
+      <button id="open" data-label="open"><svg><use href="#folder"/></svg><span data-copy="open"></span></button>
+      <input type="file" accept=".json,application/json" id="json" hidden>
+      <button id="download" disabled data-label="download"><svg><use href="#down"/></svg><span data-copy="download"></span></button>
+      <button class="primary" id="build"><svg><use href="#plus"/></svg><span id="build-label"></span></button>
+      <button id="language"><svg><use href="#globe"/></svg><span id="lang-label"></span></button>
+    </nav>
+  </header>
+  <main>
+    <div class="backdrop" aria-hidden="true">
+      <img id="meadow" src="meadow.jpg" alt="">
+      <img id="photo" alt="" hidden>
+    </div>
+    <section class="search-area">
+      <div class="row">
+        <h2 data-copy="trace"></h2>
+        <button class="subtle" id="reset" data-label="reset"><svg><use href="#refresh"/></svg><span data-copy="reset"></span></button>
+      </div>
+      <p id="status" role="status"></p>
+      <form id="search-form" autocomplete="off" role="search">
+        <label class="search-field"><span>A</span><input type="search" id="search" data-label="first" autocapitalize="off" spellcheck="false" aria-controls="results"><svg><use href="#search-icon"/></svg></label>
+        <label class="search-field"><span>B</span><input type="search" id="search-b" data-label="second" autocapitalize="off" spellcheck="false" aria-controls="results" disabled><svg><use href="#search-icon"/></svg></label>
+        <div id="results" hidden></div>
+      </form>
+      <button id="demo" class="primary" disabled><svg><use href="#play"/></svg><span data-copy="demo"></span></button>
+    </section>
+    <div class="tree-heading">
+      <label class="picker"><strong id="tree-title"></strong><svg><use href="#chevron"/></svg><select id="example" data-label="example" disabled>
+        <option value="zh" data-copy="wu"></option><option value="en" data-copy="wells"></option><option value="branches" data-copy="branches"></option><option value="mine" disabled data-copy="mine"></option>
+      </select></label>
+      <span id="stats"></span>
+    </div>
+    <div class="appearance">
+      <button id="background" data-label="background"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/></svg><span data-copy="background"></span></button>
+      <label class="picker flower-control">
+        <img id="flower-preview" src="flower.svg" width="24" height="24" alt=""><span id="flower-label"></span><svg><use href="#chevron"/></svg>
+        <select id="flower" data-label="flower"><option value="rapeseed" data-copy="rapeseed"></option><option value="plum" data-copy="plum"></option><option value="lotus" data-copy="lotus"></option></select>
+      </label>
+    </div>
+    <section class="stage" data-label="diagram">
+      <svg id="tree" role="group" data-label="diagram"></svg>
+      <div class="view-tools">
+        <button id="smaller" data-label="zoomOut">−</button><button id="larger" data-label="zoomIn">+</button><button id="fit" data-label="fit"><svg><use href="#expand"/></svg></button>
+        <button id="focus-tree" data-label="focusTree" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10V3h7M3 3l7 7m11 4v7h-7m7 0-7-7"/></svg></button>
+      </div>
+    </section>
+    <div class="reading">
+      <section id="connection" aria-live="polite" hidden>
+        <div class="row"><h3 id="relation"></h3><button class="subtle" id="replay" data-label="replay"><svg><use href="#refresh"/></svg></button></div>
+        <p id="summary"></p>
+        <label id="ancestor-choice" hidden><span data-copy="changeRoute"></span><select id="ancestor"></select></label>
+        <div id="paths"></div>
+        <p id="familiar" hidden></p>
+        <div class="actions"><button id="share" data-copy="share"></button><button id="nickname" data-copy="nickname"></button></div>
+      </section>
+      <section id="memories" hidden>
+        <div class="row">
+          <h3><svg><use href="#book"/></svg><span data-copy="stories"></span></h3>
+          <div class="turn"><button id="prev" data-label="prev">‹</button><span id="page"></span><button id="next" data-label="nextStory">›</button></div>
+        </div>
+        <button id="story-link"><b></b><span></span><small data-copy="read"></small></button>
+      </section>
+      <section id="profile" aria-labelledby="person-name" hidden>
+        <div class="row"><h3 id="person-name"></h3><button class="subtle" id="close" data-label="close">×</button></div>
+        <p id="person-meta"></p><div id="details"></div>
+        <div class="actions"><button id="use-person"></button><button id="edit" data-copy="edit"></button><button id="manage" data-copy="manage"></button></div>
+      </section>
+    </div>
+    <footer><svg><use href="#lock"/></svg><span id="privacy"></span></footer>
+  </main>
+
+  <dialog id="backdrop-dialog" aria-labelledby="backdrop-title">
+    <h2 id="backdrop-title" data-copy="background"></h2>
+    <p data-copy="photoHint"></p>
+    <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" hidden>
+    <p class="danger" id="photo-error" role="alert" hidden data-copy="badPhoto"></p>
+    <div class="actions">
+      <button id="pick-photo" class="primary" data-copy="pickPhoto"></button>
+      <button id="restore-photo" data-copy="restorePhoto"></button>
+      <button id="close-backdrop" data-copy="cancel"></button>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form" autocomplete="off">
+      <h2 id="editor-title"></h2>
+      <fieldset id="start-choice">
+        <legend data-copy="startChoice"></legend>
+        <label><input type="radio" name="start-from" id="start-self" checked><span data-copy="fromSelf"></span></label>
+        <label><input type="radio" name="start-from" id="start-ancestor"><span data-copy="fromAncestor"></span></label>
+      </fieldset>
+      <p id="editor-hint"></p>
+      <label id="title-row"><span data-copy="familyTitle"></span><input id="family-title" maxlength="120"></label>
+      <label id="existing-row" hidden><span data-copy="existing"></span><select id="existing"></select></label>
+      <label id="parent-role-row" hidden><span id="role-label"></span>
+        <select id="parent-role">
+          <option value="parent" data-copy="parent"></option><option value="father" data-copy="father"></option>
+          <option value="mother" data-copy="mother"></option><option value="adoptive" data-copy="adoptive"></option>
+          <option value="step" data-copy="step"></option>
+        </select>
+      </label>
+      <div id="fields">
+        <label><span data-copy="personName"></span><input id="member-name" maxlength="120" required></label>
+        <label class="check"><input type="checkbox" id="provisional"><span data-copy="provisional"></span></label>
+        <details id="extra">
+          <summary data-copy="extra"></summary>
+          <label><span data-copy="aliases"></span><input id="aliases" maxlength="250"></label>
+          <label><span data-copy="story"></span><textarea id="story" rows="3" maxlength="5000"></textarea></label>
+          <label><span data-copy="source"></span><input id="source" maxlength="500"></label>
+          <label><span data-copy="question"></span><input id="question" maxlength="500"></label>
+          <label><span data-copy="note"></span><textarea id="note" rows="2" maxlength="2000"></textarea></label>
+        </details>
+      </div>
+      <p class="save-note" data-copy="saveNote"></p>
+      <p id="editor-status" role="alert"></p>
+      <div class="actions">
+        <button class="primary" id="save-person" type="submit"></button>
+        <button id="cancel-editor" type="button" data-copy="cancel"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="relations" aria-labelledby="relations-title">
+    <h2 id="relations-title"></h2>
+    <div id="relationships">
+      <section class="relation-group">
+        <h3 data-copy="parents"></h3><ul id="parents-list"></ul><button id="add-parent"></button>
+      </section>
+      <section class="relation-group">
+        <h3 data-copy="children"></h3><ul id="children-list"></ul><button id="add-child" data-copy="addChild"></button>
+      </section>
+      <div class="actions">
+        <button class="primary" id="close-relations" data-copy="done"></button>
+        <button id="edit-current" data-copy="edit"></button>
+        <button id="delete-self" class="danger" data-copy="deleteSelf"></button>
+      </div>
+    </div>
+    <div id="delete-confirmation" hidden>
+      <p id="delete-question"></p><p id="delete-warning"></p>
+      <div class="actions"><button id="confirm-delete" class="danger"></button><button id="cancel-delete" data-copy="cancel"></button></div>
+    </div>
+  </dialog>
+  <dialog id="terms" aria-labelledby="terms-title">
+    <form id="terms-form" autocomplete="off">
+      <h2 id="terms-title" data-copy="nickname"></h2>
+      <label><span id="call-a"></span><input id="term-a" maxlength="80"></label>
+      <label><span id="call-b"></span><input id="term-b" maxlength="80"></label>
+      <p class="save-note" data-copy="termsHint"></p>
+      <div class="actions"><button class="primary" type="submit" data-copy="save"></button><button type="button" id="cancel-terms" data-copy="cancel"></button></div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <h2 id="share-title" data-copy="share"></h2>
+    <canvas id="card" width="1080" height="1080"></canvas>
+    <label class="check"><input type="checkbox" id="with-names"><span data-copy="includeNames"></span></label>
+    <p class="save-note" data-copy="shareHint"></p>
+    <div class="actions"><a class="primary" id="save-card" href="#" download="kinship-bloom.png" data-copy="saveCard"></a><button id="cancel-share" data-copy="close"></button></div>
+  </dialog>
+  <script src="vendor/d3-7.9.2/dist/d3.min.js"></script>
+  <script src="vendor/pinyin-pro-3.29.5/dist/index.js"></script>
+  <!-- app-loader -->
+  <script>
+    if (location.protocol === 'file:') {
+      location.replace('../亲缘开花-v0.3.0.html' + location.search);
+    }
+  </script>
+  <script type="module">if (location.protocol !== 'file:') import('./app.mjs');</script>
+  <!-- /app-loader -->
+</body>
+</html>

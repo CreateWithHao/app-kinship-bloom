@@ -1,5 +1,13 @@
 # 🌼 Kinship Bloom
 
+[**Try v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en) · [Two-parent example](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en&sample=branches) · [Download the offline app](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [简体中文](README.zh-CN.md)
+
+In v0.3.0, branches grow up from your ancestors on a full-width canvas. Choose a background, record family stories and export a relationship card with names hidden by default. Personal images stay in this tab. Download your JSON backup before leaving.
+
+Run `node build-offline-v0.3.0.mjs` to build the standalone HTML. For CSV imports, use the original app below.
+
+## Original app and CSV import
+
 **Two names. One shared path.**  
 Type any two people in your family tree—a green line wakes up at the ancestor they share, climbs both branches, and blooms behind their names.
 

@@ -1,5 +1,13 @@
 # 🌼 亲缘开花 · Kinship Bloom
 
+[**体验 v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh) · [双亲示例](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh&sample=branches) · [下载离线版](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [English](README.md)
+
+v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，换上自己的背景，记录家族故事，导出默认隐去姓名的亲缘图卡。自选图片只在当前页面显示。离开前请下载 JSON 备份。
+
+新版可用 `node build-offline-v0.3.0.mjs` 生成单文件离线版。需要导入 CSV 表格时，请使用下方的原版入口。
+
+## 原版与 CSV 表格导入
+
 **两个名字，一条亲缘线。**  
 在家谱里依次搜出两个家人的名字——翠绿的枝脉会从你们共同的那位先人处苏醒，分两路向上攀升，最后在两人的名字背后悄然开花。
 
