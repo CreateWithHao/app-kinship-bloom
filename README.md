@@ -1,10 +1,10 @@
 # 🌼 Kinship Bloom
 
-[**Try v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en) · [Two-parent example](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en&sample=branches) · [Download the offline app](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [简体中文](README.zh-CN.md)
+[**Try v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [Two-parent example](https://createwithhao.github.io/app-kinship-bloom/?lang=en&sample=branches) · [Download the offline app](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [简体中文](README.zh-CN.md)
 
 In v0.3.0, branches grow up from your ancestors on a full-width canvas. Choose a background, record family stories and export a relationship card with names hidden by default. Personal images stay in this tab. Download your JSON backup before leaving.
 
-Run `node build-offline-v0.3.0.mjs` to build the standalone HTML. For CSV imports, use the original app below.
+Run `node build-offline-v0.3.0.mjs` to build the standalone HTML. The main site serves a copy of that file as `docs/index.html`. [Versioned link](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en) · [Original CSV app](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en)
 
 ## Original app and CSV import
 
@@ -15,7 +15,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 > Yet something quiet endures: parents and grandparents carry three or four generations of names in their memory, hoping their children won't let those names fade once they're gone. And sooner or later, even the most forward-looking among us pauses to ask: *Who walked before me? How do the people I love trace back to the same root?*  
 > **Kinship Bloom** is a quiet place to keep those names alive—open-source, private, and saved as a single file your family owns forever.
 
-[**▶ Play the Live Demo**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) · [Import a spreadsheet](#start-with-a-spreadsheet) · [简体中文](README.zh-CN.md)
+[**▶ Play the Live Demo**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en) · [**＋ Start Your Family Tree**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en&start=1) · [Import a spreadsheet](#start-with-a-spreadsheet) · [简体中文](README.zh-CN.md)
 
 ![In the fictional Wells family, green paths start at Robin Wells, then yellow flowers bloom behind Hope Wells and Iris Wells.](assets/demo.gif)
 
@@ -34,7 +34,7 @@ Type any two people in your family tree—a green line wakes up at the ancestor 
 
 ## Try it in 10 seconds
 
-Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/?lang=en) right in your browser:
+Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en) right in your browser:
 
 1. Click **Play demo** to watch the search bar find **Hope Wells**, then **Iris Wells**—the path lights up from **Robin Wells** the moment the second name is confirmed.
 2. Search any two names in the Wells family yourself to see where their branches meet.
@@ -46,7 +46,7 @@ Open the [live demo](https://createwithhao.github.io/app-kinship-bloom/?lang=en)
 
 ## Spend twenty minutes with a parent—and start your tree
 
-1. Open [**＋ Create my family tree**](https://createwithhao.github.io/app-kinship-bloom/?lang=en&start=1) and choose **Start with myself** or **Start with an ancestor**. One name is all it takes—no JSON file or tree title needed.
+1. Open [**＋ Create my family tree**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en&start=1) and choose **Start with myself** or **Start with an ancestor**. One name is all it takes—no JSON file or tree title needed.
 2. Tap **±** beside any person to add children or one parent with the same surname (**Father** or **Mother**). Once a parent is recorded, another cannot be added. Need to fix a mistake? Use **Delete this node** (with confirmation) to remove only that person and their links while keeping everyone else intact, or click **Continue editing my tree** to add nicknames and short life notes.
 3. Click **View tree**, then search and confirm any two people in turn to watch their branches bloom.
 4. Pick your flower (**Rapeseed**, **Plum blossom**, or **Lotus**) and click **Download JSON**. Keep that file safely—and pass a copy to your siblings or children whenever new memories or new lives join the tree.
@@ -60,7 +60,7 @@ Already have dozens of relatives written down? Skip entering them one by one:
 
 1. Download the [English CSV template](https://createwithhao.github.io/app-kinship-bloom/examples/family-template.en.csv) and open it in **Excel, Google Sheets, or Apple Numbers**.
 2. Keep the header row, replace the fictional example rows with one person per row, and link parents by **ID rather than name**—for example, if a parent's ID is `P1`, enter `P1` in each child's `parent_id` so relatives who share a name never get mixed up.
-3. Save as **CSV UTF-8**, then click **Open CSV / JSON** in the [app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) to grow your tree in one step. Your file stays 100% in your browser.
+3. Save as **CSV UTF-8**, then click **Open CSV / JSON** in the [app](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en) to grow your tree in one step. Your file stays 100% in your browser.
 
 | Column | What to enter |
 | --- | --- |
@@ -75,7 +75,7 @@ Row order does not matter. Missing parent IDs, duplicates, or circular links are
 ## If there are names you don't want forgotten…
 
 - **Give the repo a ⭐ Star** — bookmark it for the next quiet afternoon you spend with your parents or grandparents, and help more families discover a free, private home for their roots.
-- **Send it to the memory-keeper in your family** — share the [live app](https://createwithhao.github.io/app-kinship-bloom/?lang=en) or your exported JSON file with a parent or sibling so they can add the names and stories only they remember.
+- **Send it to the memory-keeper in your family** — share the [live app](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en) or your exported JSON file with a parent or sibling so they can add the names and stories only they remember.
 - **Fork & make it yours** — swap in your family's favorite flower, customize the palette, or keep a private memorial page for the people you love.
 
 ---
@@ -90,7 +90,7 @@ Clone or download this repository and serve `docs/` from the project root:
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Then open [http://127.0.0.1:8000/?lang=en](http://127.0.0.1:8000/?lang=en) (avoid double-clicking `docs/index.html`, as ES modules require HTTP). No build step, bundler, or API key required.
+Then open [http://127.0.0.1:8000/classic.html?lang=en](http://127.0.0.1:8000/classic.html?lang=en) (avoid double-clicking `docs/classic.html`, as ES modules require HTTP). No build step, bundler, or API key required.
 
 ### JSON format
 

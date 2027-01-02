@@ -1,10 +1,10 @@
 # 🌼 亲缘开花 · Kinship Bloom
 
-[**体验 v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh) · [双亲示例](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh&sample=branches) · [下载离线版](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [English](README.md)
+[**体验 v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) · [双亲示例](https://createwithhao.github.io/app-kinship-bloom/?lang=zh&sample=branches) · [下载离线版](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [English](README.md)
 
 v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，换上自己的背景，记录家族故事，导出默认隐去姓名的亲缘图卡。自选图片只在当前页面显示。离开前请下载 JSON 备份。
 
-新版可用 `node build-offline-v0.3.0.mjs` 生成单文件离线版。需要导入 CSV 表格时，请使用下方的原版入口。
+新版可用 `node build-offline-v0.3.0.mjs` 生成单文件离线版。主站使用该文件的副本 `docs/index.html`。[固定版本链接](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh) · [原版 CSV 导入](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh)
 
 ## 原版与 CSV 表格导入
 
@@ -15,7 +15,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 > 很多时候，心里最惦记家谱的，是家里慢慢变老的长辈——他们脑海里藏着三四代人的姓名与旧事，只盼着将来自己不在了，孩子还能记得先人叫什么、家里从哪里来。而年轻人在奔赴远方的路上，往往要到某个安静的时刻，才突然想回头看一眼：**在我之前，是怎样一条生命脉络，一路走到了今天的我。**  
 > **亲缘开花**想留住的，正是这份「记得」：打开浏览器就能把散在时间里的名字接成一棵树，所有记录只留在你自己的设备上，长久相传。
 
-[**▶ 在线体验**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) · [**＋ 新建我的家谱**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh&start=1) · [用表格导入](#先填表再导入) · [English](README.md)
+[**▶ 在线体验**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh) · [**＋ 新建我的家谱**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh&start=1) · [用表格导入](#先填表再导入) · [English](README.md)
 
 ![虚构吴氏家谱：从吴润宁出发，沿两条绿线点亮，吴嘉穗和吴悦棠的名字背后开出油菜花。](assets/demo.zh-CN.gif)
 
@@ -34,7 +34,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 
 ## 花 10 秒感受一下
 
-直接打开 [**在线演示**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh)，无需安装或注册：
+直接打开 [**在线演示**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh)，无需安装或注册：
 
 1. 点一下「播放演示」，看搜索框依次找到并选中「吴嘉穗」和「吴悦棠」——确认第二个名字的瞬间，枝脉就会从共同先人「吴润宁」出发一路点亮、两端开花。
 2. 试着自己搜一搜吴氏世系里的任意两个名字（汉字、全拼或拼音首字母 `wyt` 都可以）。
@@ -46,7 +46,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 
 ## 下次陪父母聊天时，花半小时一起填起来
 
-1. 打开 [**＋ 新建我的家谱**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh&start=1)，选择「从自己开始」或「从祖辈开始」，填一个名字就能起步，家谱名称也可以先留空。
+1. 打开 [**＋ 新建我的家谱**](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh&start=1)，选择「从自己开始」或「从祖辈开始」，填一个名字就能起步，家谱名称也可以先留空。
 2. 点任意人物节点旁的「±」，可以添上子女，或顺着往上补录一位同姓的父亲或母亲（同一人物已有上级时不再重复添加）。填错了也安心：点「删除当前节点」或删除某位亲属，二次确认后只移除该节点与相关连线，其他家人全部保留；点「继续编辑我的家谱」可随时补充小名、别名与老人讲起的生平往事。
 3. 点「查看家谱」，依次搜索并选中两位家人，就能看枝脉从共同先人处一路开花（只有连续确认的两条搜索结果触发连线，点击树图名字仅用于查阅资料）。
 4. 挑一朵属于你们家的花（**油菜花**、**梅花**或**莲花**），点「下载 JSON」存好。把这份文件留一份给兄弟姐妹，也留一份给未来的孩子——它很轻，只有几 KB，却装着一家人的来处。
@@ -60,7 +60,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 
 1. 下载 [中文 CSV 模板](https://createwithhao.github.io/app-kinship-bloom/examples/family-template.zh.csv)，用 **Excel、WPS 或 Numbers** 打开，删掉虚构示例行、保留第一行表头，每人填一行；
 2. 上下级认**编号**不认姓名——比如父亲的编号是 `P1`，孩子那一行的 **上级编号** 就填 `P1`（这样哪怕家里有重名，也绝不会连错辈分）；
-3. 另存为 **CSV UTF-8**（避免中文乱码），回到 [亲缘开花](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) 点击 **导入 CSV / JSON**，整张表立刻生成家谱。不用注册，文件只留在你自己的浏览器里，绝不上传。
+3. 另存为 **CSV UTF-8**（避免中文乱码），回到 [亲缘开花](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh) 点击 **导入 CSV / JSON**，整张表立刻生成家谱。不用注册，文件只留在你自己的浏览器里，绝不上传。
 
 | 列 | 怎么填 |
 | --- | --- |
@@ -75,7 +75,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 ## 如果你也有想替家里留住的名字
 
 - **点一颗 ⭐ Star 留着** — 也许今天还没顾上整理，下次回家陪父母聊天时，你能一眼找回它；你的每一颗星，也会让更多想替家人留住记忆的人发现这个干净、免费的小工具。
-- **转给家里记得最多旧事的那个人** — 把 [在线体验链接](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) 或导出的 JSON 发给父母或兄妹，两代人一起把记忆里的名字接上。
+- **转给家里记得最多旧事的那个人** — 把 [在线体验链接](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh) 或导出的 JSON 发给父母或兄妹，两代人一起把记忆里的名字接上。
 - **欢迎 Fork 一份专属纪念** — 换上家乡的花、改一套配色，给自己的家族留下一棵长青的树。
 
 ---
@@ -90,7 +90,7 @@ v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，�
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-在浏览器打开 [http://127.0.0.1:8000/?lang=zh](http://127.0.0.1:8000/?lang=zh)（请勿直接双击 `docs/index.html`，ES 模块需要在 HTTP 环境下加载）。
+在浏览器打开 [http://127.0.0.1:8000/classic.html?lang=zh](http://127.0.0.1:8000/classic.html?lang=zh)（请勿直接双击 `docs/classic.html`，ES 模块需要在 HTTP 环境下加载）。
 
 ### JSON 数据格式
 
