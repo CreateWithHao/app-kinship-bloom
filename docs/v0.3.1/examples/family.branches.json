@@ -1,0 +1,30 @@
+{
+  "title": "两支同源 · Two branches",
+  "focusId": "demo-west",
+  "flower": "plum",
+  "people": [
+    {
+      "id": "grand-a", "name": "林知秋", "aliases": ["Lin Zhiqiu"],
+      "story": "每年搬家，最先装箱的总是窗台上那盆薄荷。 / The mint on the windowsill was always the first thing packed for a move.",
+      "source": "旧相册背面 · 虚构 / Fictional album caption"
+    },
+    {
+      "id": "grand-b", "name": "Inés Vega", "aliases": ["伊内丝", "Nana"],
+      "story": "Inés 把薄荷分成两盆，两个孩子各带走一盆。 / Inés divided the mint between two pots, one for each child.",
+      "source": "乔岚口述 · 虚构 / Fictional account by Qiao Lan"
+    },
+    { "id": "left", "name": "乔岚", "aliases": ["Qiao Lan"], "parents": ["grand-a","grand-b"], "parentRoles": ["father","mother"] },
+    { "id": "right", "name": "Ari Lin", "aliases": ["林安礼"], "parents": ["grand-a","grand-b"], "parentRoles": ["father","mother"] },
+    { "id": "demo-west", "name": "安禾", "aliases": ["An He"], "parents": ["left"], "parentRole": "mother" },
+    { "id": "demo-east", "name": "Noé Vega", "aliases": ["诺埃"], "parents": ["right"], "parentRole": "parent" },
+    {
+      "id": "pending", "name": "阿禾姨", "aliases": ["Aunt He"], "provisional": true,
+      "question": "以前寄明信片用的全名是什么？ / Which name appeared on the postcards?",
+      "parents": ["grand-b"], "parentRole": "adoptive"
+    }
+  ],
+  "terms": [
+    { "from":"demo-west", "to":"demo-east", "label":"诺诺" },
+    { "from":"demo-east", "to":"demo-west", "label":"Hehe" }
+  ]
+}

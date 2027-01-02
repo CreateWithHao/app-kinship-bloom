@@ -1,10 +1,10 @@
 # 🌼 Kinship Bloom
 
-[**Try v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [Two-parent example](https://createwithhao.github.io/app-kinship-bloom/?lang=en&sample=branches) · [Download the offline app](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [简体中文](README.zh-CN.md)
+[**Try v0.3.1**](https://createwithhao.github.io/app-kinship-bloom/?lang=en) · [Two-parent example](https://createwithhao.github.io/app-kinship-bloom/?lang=en&sample=branches) · [Download the offline app](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.1/Kinship-Bloom-v0.3.1.html) · [简体中文](README.zh-CN.md)
 
-In v0.3.0, branches grow up from your ancestors on a full-width canvas. Choose a background, record family stories and export a relationship card with names hidden by default. Personal images stay in this tab. Download your JSON backup before leaving.
+In v0.3.1, branches grow up from your ancestors on a full-width canvas. Choose a background, record family stories and export a relationship card with names hidden by default. The built-in background and card follow your bloom style. Custom photos stay on screen when you change flowers and are never exported. Download your JSON backup before leaving.
 
-Run `node build-offline-v0.3.0.mjs` to build the standalone HTML. The main site serves a copy of that file as `docs/index.html`. [Versioned link](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=en) · [Original CSV app](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en)
+Run `node build-offline-v0.3.1.mjs` to build the standalone HTML. The main site serves a copy of that file as `docs/index.html`. [Versioned link](https://createwithhao.github.io/app-kinship-bloom/v0.3.1/?lang=en) · [Original CSV app](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=en)
 
 ## Original app and CSV import
 

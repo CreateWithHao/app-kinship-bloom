@@ -1,10 +1,10 @@
 # 🌼 亲缘开花 · Kinship Bloom
 
-[**体验 v0.3.0**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) · [双亲示例](https://createwithhao.github.io/app-kinship-bloom/?lang=zh&sample=branches) · [下载离线版](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.0/Kinship-Bloom-v0.3.0.html) · [English](README.md)
+[**体验 v0.3.1**](https://createwithhao.github.io/app-kinship-bloom/?lang=zh) · [双亲示例](https://createwithhao.github.io/app-kinship-bloom/?lang=zh&sample=branches) · [下载离线版](https://github.com/CreateWithHao/app-kinship-bloom/releases/download/v0.3.1/Kinship-Bloom-v0.3.1.html) · [English](README.md)
 
-v0.3.0 从祖辈向上生长。你可以在全宽画布上查找两位亲人，换上自己的背景，记录家族故事，导出默认隐去姓名的亲缘图卡。自选图片只在当前页面显示。离开前请下载 JSON 备份。
+v0.3.1 从祖辈向上生长。你可以在全宽画布上查找两位亲人，换上自己的背景，记录家族故事，导出默认隐去姓名的亲缘图卡。内置背景和图卡跟随花型切换。自选图片在换花时保留，仅在当前页面显示。离开前请下载 JSON 备份。
 
-新版可用 `node build-offline-v0.3.0.mjs` 生成单文件离线版。主站使用该文件的副本 `docs/index.html`。[固定版本链接](https://createwithhao.github.io/app-kinship-bloom/v0.3.0/?lang=zh) · [原版 CSV 导入](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh)
+新版可用 `node build-offline-v0.3.1.mjs` 生成单文件离线版。主站使用该文件的副本 `docs/index.html`。[固定版本链接](https://createwithhao.github.io/app-kinship-bloom/v0.3.1/?lang=zh) · [原版 CSV 导入](https://createwithhao.github.io/app-kinship-bloom/classic.html?lang=zh)
 
 ## 原版与 CSV 表格导入
 
